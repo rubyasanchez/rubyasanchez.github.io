@@ -1,13 +1,12 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
-import ClipTabs from "../../components/ClipTabs.astro";
+import SiteExplorer from "../../components/SiteExplorer.astro";
 import DirectionViewer, { type Direction } from "../../components/DirectionViewer.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
 import RenameList, { type Row as RenameRow } from "../../components/RenameList.astro";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
-const video = (name: string) => img(`video/${name}`);
 const wire = (name: string) => img(`wireframes/${name}.jpg`);
 
 // Every number on the page uses the same metric row, so a skim picks up each section's results.
@@ -457,21 +456,10 @@ const renames: RenameRow[] = [
 	<!-- 6 · Iteration -->
 	<CaseSection eyebrow="06 · Iteration" title="The solution wasn't just simplifying. It was designing for both.">
 		<p>
-			The redesign launched on the live DataShare site. Here's how someone finds data on it today.
+			The redesign launched on the live DataShare site. Try it below, and switch to the tested build
+			to see what changed.
 		</p>
-		<ClipTabs
-			width={1920}
-			height={1200}
-			clips={[
-				{
-					label: "Search",
-					src: video("search.mp4"),
-					poster: video("search-poster.jpg"),
-					alt: "Screen recording of the live site: typing mental health into the homepage search, opening Adults with Likely Serious Psychological Distress from the results, and choosing County to see 19.3%",
-					caption: "On the live site: search “mental health” from the homepage, then open a result.",
-				},
-			]}
-		/>
+		<SiteExplorer />
 	</CaseSection>
 
 	<!-- 7 · Impact -->
