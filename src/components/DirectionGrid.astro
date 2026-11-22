@@ -1,18 +1,16 @@
 ---
-// Explored design directions laid out side by side, all visible at once (2 × 2 on wide
-// screens, one column on phones). Each card is one large tap target that opens its image
-// at full size in a dialog.
+// Explored design directions side by side, all visible at once (one row on wide screens,
+// one column on phones). Each image is a large tap target that opens it at full size in a
+// dialog. The chosen direction gets an outlined frame and a check next to its title.
 type Card = {
 	label: string;
 	title: string;
 	note: string;
-	/** Optional extra line, e.g. why this direction was the one built. */
-	why?: string;
 	src: string;
 	alt: string;
 	width: number;
 	height: number;
-	/** Highlights the card that was carried forward. */
+	/** The direction that was carried forward. */
 	chosen?: boolean;
 };
 
@@ -24,24 +22,28 @@ interface Props {
 const { cards, id = "dg" } = Astro.props;
 ---
 
-<div class="dg bleed" data-dg>
+<div class="dg bleed" data-dg style={`--cols: ${cards.length}`}>
 	<ul class="dg-grid">
 		{
 			cards.map((card, i) => (
 				<li class:list={["dg-card", { "is-chosen": card.chosen }]}>
-					<button type="button" class="dg-open" data-dg-open={`${id}-${i}`} aria-label={`View larger: ${card.title}`}>
+					<button
+						type="button"
+						class="dg-open"
+						data-dg-open={`${id}-${i}`}
+						aria-label={`View larger: ${card.label}, ${card.title}`}
+					>
 						<img src={card.src} alt={card.alt} width={card.width} height={card.height} loading="lazy" />
 					</button>
-					<div class="dg-body">
-						<span class="dg-label">{card.label}</span>
-						<h3 class="dg-title">{card.title}</h3>
-						<p class="dg-note">{card.note}</p>
-						{card.why && (
-							<p class="dg-why">
-								<strong>Why this one won:</strong> {card.why}
-							</p>
+					<h3 class="dg-title">
+						{card.title}
+						{card.chosen && (
+							<svg class="dg-check" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="(chosen)">
+								<path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
 						)}
-					</div>
+					</h3>
+					<p class="dg-note">{card.note}</p>
 				</li>
 			))
 		}
@@ -49,9 +51,11 @@ const { cards, id = "dg" } = Astro.props;
 
 	{
 		cards.map((card, i) => (
-			<dialog class="dg-dialog" id={`${id}-${i}`} aria-label={card.title}>
+			<dialog class="dg-dialog" id={`${id}-${i}`} aria-label={`${card.label}: ${card.title}`}>
 				<div class="dg-dialog-bar">
-					<span>{card.label}: {card.title}</span>
+					<span>
+						{card.label}: {card.title}
+					</span>
 					<button type="button" class="dg-close" aria-label="Close">
 						<svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
 					</button>
@@ -78,17 +82,16 @@ const { cards, id = "dg" } = Astro.props;
 
 <style>
 	.dg {
-		margin-block: var(--space-3) 0;
+		margin-block: var(--space-1) 0;
 	}
 
-	/* Narrower than a full bleed so all four cards fit on screen together. */
 	:global(.case-copy) .dg.bleed {
-		--bleed-w: min(58rem, 100vw - 2 * var(--space-3));
+		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
 	}
 
 	.dg-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(var(--cols, 3), 1fr);
 		gap: var(--space-3);
 		margin: 0;
 		padding: 0;
@@ -99,32 +102,27 @@ const { cards, id = "dg" } = Astro.props;
 		display: flex;
 		flex-direction: column;
 		padding: 0;
-		overflow: hidden;
-		border: 1px solid var(--color-line);
-		border-radius: 10px;
-		background: #fff;
 	}
 
 	:global(.case-copy) .dg-card::before {
 		content: none;
 	}
 
-	.dg-card.is-chosen {
-		border-color: var(--color-accent);
-		box-shadow: 0 0 0 1px var(--color-accent);
-	}
-
 	/* The whole image is the tap target: far larger than the 44 × 44px minimum. */
 	.dg-open {
 		display: block;
 		width: 100%;
-		min-height: 44px;
 		padding: 0;
-		border: 0;
-		border-bottom: 1px solid var(--color-line);
-		background: var(--color-bg-raised);
-		cursor: zoom-in;
 		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: 10px;
+		background: #fff;
+		cursor: zoom-in;
+	}
+
+	.is-chosen .dg-open {
+		border: 2px solid var(--ds-orange, var(--color-accent));
+		box-shadow: 0 0 0 3px rgb(224 131 47 / 0.18);
 	}
 
 	.dg-open img {
@@ -135,49 +133,34 @@ const { cards, id = "dg" } = Astro.props;
 	}
 
 	.dg-open:hover img {
-		transform: scale(1.02);
+		transform: scale(1.03);
 	}
 
 	.dg-open:focus-visible {
 		outline: 3px solid var(--color-accent);
-		outline-offset: -3px;
-	}
-
-	.dg-body {
-		display: flex;
-		flex-direction: column;
-		gap: 0.375rem;
-		padding: var(--space-2);
-	}
-
-	.dg-label {
-		font-size: var(--text-label);
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-ink-faint);
-	}
-
-	.is-chosen .dg-label {
-		color: var(--color-accent);
+		outline-offset: 3px;
 	}
 
 	:global(.case-copy) .dg-title {
-		margin: 0;
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin: var(--space-2) 0 0;
+		font-family: var(--font-sans);
 		font-size: var(--text-lg);
+		font-weight: 600;
 		line-height: 1.3;
 	}
 
-	.dg-note,
-	.dg-why {
-		margin: 0;
-		line-height: 1.5;
-		color: var(--color-ink-soft);
+	.dg-check {
+		flex-shrink: 0;
+		color: var(--ds-orange, var(--color-accent));
 	}
 
-	.dg-why {
-		padding-top: var(--space-1);
-		border-top: 1px solid var(--color-line);
+	:global(.case-copy) .dg-note {
+		margin: 0.25rem 0 0;
+		line-height: 1.5;
+		color: var(--color-ink-soft);
 	}
 
 	/* ---------- Enlarged view ---------- */

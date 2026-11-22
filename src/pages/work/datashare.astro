@@ -2,9 +2,7 @@
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import ClipTabs from "../../components/ClipTabs.astro";
-import BeforeAfterMini from "../../components/BeforeAfterMini.astro";
 import DirectionGrid from "../../components/DirectionGrid.astro";
-import ImageSlot from "../../components/ImageSlot.astro";
 import CalloutShot from "../../components/CalloutShot.astro";
 import StepStrip from "../../components/StepStrip.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
@@ -263,92 +261,14 @@ const findings: Finding[] = [
 
 	<!-- 2 · The initial redesign -->
 	<CaseSection eyebrow="02 · The initial redesign" title="I redesigned around search and real data.">
-		<p>
-			My audit and competitor research pointed to one fix: <strong>cut the clutter so the data comes first.</strong>
-		</p>
-		<div class="principles">
-			<BeforeAfterMini
-				num={1}
-				title="Shorter, clearer menu"
-				note="Fewer items, plainer labels."
-				before={{ label: "Original · 5 menus" }}
-				after={{ label: "First build · 4 menus" }}
-			>
-				<ul slot="before" class="menu-list" aria-label="Original menu">
-					<li>Data</li>
-					<li>Data Spotlight</li>
-					<li>Local Progress</li>
-					<li>Resources</li>
-					<li>About Us</li>
-				</ul>
-				<ul slot="after" class="menu-list is-after" aria-label="First build menu">
-					<li>Data</li>
-					<li>Local Priorities</li>
-					<li>Resources</li>
-					<li>About</li>
-				</ul>
-			</BeforeAfterMini>
-
-			<BeforeAfterMini
-				num={2}
-				title="Search front and center"
-				note="The first thing you see."
-				before={{
-					label: "Original",
-					src: img("hero-original.jpg"),
-					alt: "Top of the original homepage: logo, five menus, a photo collage and a health assessment banner. The only search is a small box in the top-right corner.",
-					width: 3028,
-					height: 2200,
-					cropBottom: 50.5,
-					highlight: { x: 88.5, y: 4, w: 11.5, h: 8 },
-				}}
-				after={{
-					label: "First build",
-					src: wire("first-build"),
-					alt: "Top of the first build: logo, four menus, and a full-width search bar under Explore Santa Cruz County Data.",
-					width: 1500,
-					height: 1000,
-					cropBottom: 48.5,
-					highlight: { x: 0.8, y: 76, w: 98.4, h: 10.5 },
-				}}
-			/>
-
-			<BeforeAfterMini
-				num={3}
-				title="Real data up top"
-				note="Live data instead of photos."
-				before={{
-					label: "Original",
-					src: img("hero-original.jpg"),
-					alt: "The original homepage's photo collage: people at an event, hills, strawberries, farm fields, and the coast.",
-					width: 3028,
-					height: 2200,
-					cropTop: 26.7,
-					cropBottom: 50.8,
-					cropLeft: 6.8,
-					cropRight: 55.9,
-				}}
-				after={{
-					label: "First build",
-					src: wire("first-build"),
-					alt: "The first build's Data Spotlight tile: Breast Cancer Awareness, a short explanation, an indicator picker, and the value 143.9 cases per 100,000 females with comparison icons.",
-					width: 1500,
-					height: 1000,
-					cropTop: 53,
-					cropBottom: 11,
-					cropRight: 50.1,
-				}}
-			/>
-		</div>
-
-		<p>I explored three directions before building one:</p>
+		<p class="group-label bleed">I explored three directions</p>
 		<DirectionGrid
 			id="directions"
 			cards={[
 				{
 					label: "Direction 1",
-					title: "Keep the familiar layout",
-					note: "A cleaned-up version of the original, with four menus, the mission line, an Explore box, and the health assessment banner.",
+					title: "Keep it familiar",
+					note: "Familiar, but search stayed buried.",
 					src: wire("path-a"),
 					alt: "Direction 1 wireframe: four menus, a mission quote with a Spanish-language link, an Explore box with Advanced Search, and a 2024 Community Health Assessment banner",
 					width: 1500,
@@ -357,7 +277,7 @@ const findings: Finding[] = [
 				{
 					label: "Direction 2",
 					title: "Lead with search",
-					note: "A search-first page asking “What data are you looking for?”, with a Data Spotlight showing a live number and map, and only three menus.",
+					note: "Search-first, but dropped Local Priorities.",
 					src: wire("path-b"),
 					alt: "Direction 2 wireframe: three menus, a large search box under the question What data are you looking for, and a Data Spotlight with a percentage and a map",
 					width: 1500,
@@ -365,21 +285,10 @@ const findings: Finding[] = [
 				},
 				{
 					label: "Direction 3",
-					title: "A mix of both",
-					note: "Direction 1 felt familiar to returning users but kept search in the middle of the page. Direction 2 put search first for new users but dropped Local Priorities from the menu. I realized it needed both: Direction 1's fuller menu with Direction 2's search and live data.",
+					title: "Combine both",
+					note: "Fuller menu, plus search and live data.",
 					src: wire("path-c"),
 					alt: "Direction 3 wireframe: four menus, an Explore Santa Cruz County Data search box with Advanced Search, and a Data Spotlight with a percentage and a map",
-					width: 1500,
-					height: 1000,
-				},
-				{
-					label: "First build",
-					title: "Direction 3, built on Conduent's staging site",
-					note: "This is the version I tested.",
-					// TODO(Ruby): one line on why Direction 3 won.
-					why: "TODO: one line on why Direction 3 won.",
-					src: wire("first-build"),
-					alt: "The first iteration built on the staging site: four menus, a search bar, and a Data Spotlight on breast cancer awareness with a map",
 					width: 1500,
 					height: 1000,
 					chosen: true,
@@ -387,15 +296,34 @@ const findings: Finding[] = [
 			]}
 		/>
 
-		<figure class="tested-shot">
-			<figcaption class="tested-label">Version tested against the original</figcaption>
-			{/* TODO(Ruby): supply the screenshot of the tested version, then pass src/width/height. */}
-			<ImageSlot
-				alt="The version of the redesign tested against the original site"
-				todo="Full-width screenshot of the tested first build, top of page through the Data Spotlight tile (about 16:10)."
-				ratio={16 / 10}
-			/>
-		</figure>
+		<p class="group-label bleed is-spaced">The version I tested</p>
+		<AnnotatedSplit
+			src={wire("first-build")}
+			alt="The first build on Conduent's staging site: four menus (Data, Local Priorities, Resources, About), a full-width search bar under Explore Santa Cruz County Data, and a Data Spotlight tile on breast cancer awareness with a value, comparison icons, and a map."
+			width={1500}
+			height={1000}
+			cropBottom={11}
+			items={[
+				{
+					x: 6.5,
+					y: 25.5,
+					title: "Shorter, clearer menu",
+					text: "5 menus down to 4, plain labels.",
+				},
+				{
+					x: 96.3,
+					y: 41.9,
+					title: "Search front and center",
+					text: "One clear place to start.",
+				},
+				{
+					x: 30,
+					y: 74,
+					title: "Real data up top",
+					text: "A live data tile instead of photos.",
+				},
+			]}
+		/>
 	</CaseSection>
 
 	<!-- 3 · Usability testing -->
@@ -1064,55 +992,22 @@ const findings: Finding[] = [
 		grid-template-columns: repeat(2, 1fr);
 	}
 
-	/* ---------- Design principles as before / after pairs ---------- */
-	.principles {
-		display: grid;
-		gap: var(--space-4);
-		margin: var(--space-3) 0 var(--space-4);
-	}
-
-	/* A plain stand-in for a nav menu: items stacked, one per row. */
-	.menu-list {
-		display: flex;
-		flex-direction: column;
-		gap: 0;
-		margin: 0;
-		border: 1px solid var(--color-line);
-		border-radius: 6px;
-		background: #fff;
-		overflow: hidden;
-	}
-
-	:global(.case-copy) .menu-list li {
-		padding: 0.5rem var(--space-2);
-		border-top: 1px solid var(--color-line);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--color-ink-faint);
-	}
-
-	:global(.case-copy) .menu-list li:first-child {
-		border-top: 0;
-	}
-
-	:global(.case-copy) .menu-list.is-after li {
-		color: var(--color-accent);
-	}
-
-	.tested-shot {
-		margin: var(--space-4) 0 0;
-	}
-
-	.tested-label {
-		text-align: left;
-		margin-bottom: var(--space-1);
+	/* Small uppercase labels that introduce a group of visuals. */
+	.group-label {
 		font-size: var(--text-label);
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-ink-faint);
+	}
+
+	/* Lines up with the wide visuals it introduces. */
+	:global(.case-copy) .group-label.bleed {
+		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
+	}
+
+	.group-label.is-spaced {
+		margin-top: var(--space-5);
 	}
 
 	/* ---------- Turning point ---------- */
