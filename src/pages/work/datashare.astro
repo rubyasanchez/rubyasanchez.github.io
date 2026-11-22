@@ -293,8 +293,19 @@ const findings: Finding[] = [
 		}
 	</Fragment>
 
-	<!-- 1 · The problem -->
-	<CaseSection eyebrow="01 · The problem" title="The data was there. People couldn't find it.">
+	<!-- 1 · Context -->
+	<CaseSection eyebrow="01 · Context" title="The data was there. Finding it was the problem.">
+		<p>
+			DataShare Santa Cruz County is the county's public hub for community data, used by local
+			leaders, public servants, community members, funders, researchers, and students.
+		</p>
+	</CaseSection>
+
+	<!-- 2 · Discovery -->
+	<CaseSection
+		eyebrow="02 · Discovery"
+		title="The homepage offered everything, but made it hard to know where to start."
+	>
 		<AnnotatedSplit
 			src={img("original-homepage.jpg")}
 			alt="The original DataShare homepage: five menus including Data and Data Spotlight, a photo collage beside a health assessment banner, a large photo with an intro paragraph, a box of five shortcut links, a Spanish-language button, a local reports carousel, and a Need Help Navigating This Site banner."
@@ -336,8 +347,11 @@ const findings: Finding[] = [
 		/>
 	</CaseSection>
 
-	<!-- 2 · The initial redesign -->
-	<CaseSection eyebrow="02 · The initial redesign" title="I explored three directions, then combined the best of two.">
+	<!-- 3 · Design direction -->
+	<CaseSection
+		eyebrow="03 · Design direction"
+		title="I brought search to the forefront to make finding data more intuitive."
+	>
 		<DirectionViewer directions={directions} />
 
 		<p class="group-label bleed is-spaced">The version I tested</p>
@@ -369,10 +383,10 @@ const findings: Finding[] = [
 		/>
 	</CaseSection>
 
-	<!-- 3 · Usability testing -->
+	<!-- 4 · Usability testing -->
 	<CaseSection
-		eyebrow="03 · Usability testing"
-		title="Same tasks, both sites: completion jumped from 30% to 80%."
+		eyebrow="04 · Usability testing"
+		title="New users wanted clarity. Returning users wanted familiarity."
 	>
 		<p>
 			I tested my first build against the original site. Each person did the same two tasks on
@@ -409,8 +423,8 @@ const findings: Finding[] = [
 		</blockquote>
 	</CaseSection>
 
-	<!-- 4 · What testing changed -->
-	<CaseSection eyebrow="04 · What testing changed" title="Simpler didn't mean removing things. It meant making them easier to understand.">
+	<!-- 5 · Key insight -->
+	<CaseSection eyebrow="05 · Key insight" title="What looked like clutter to me was a shortcut for someone else.">
 		<p>
 			I'd treated simplicity as removing things. Testing showed that some of what I removed was
 			how returning users found their way, so I changed the question.
@@ -503,8 +517,8 @@ const findings: Finding[] = [
 		}
 	</CaseSection>
 
-	<!-- 5 · Final site launch -->
-	<CaseSection eyebrow="05 · Final site launch" title="From research insights to a launched redesign.">
+	<!-- 6 · Iteration -->
+	<CaseSection eyebrow="06 · Iteration" title="The solution wasn't just simplifying. It was designing for both.">
 		<p>
 			The redesign launched on the live DataShare site. Here's how someone finds data on it today.
 		</p>
@@ -566,17 +580,22 @@ const findings: Finding[] = [
 		/>
 	</CaseSection>
 
-	<!-- 6 · Impact -->
-	{/* TODO(Ruby): confirm or rewrite this working headline. */}
-	<CaseSection eyebrow="06 · Impact" title="Who it's easier for now.">
+	<!-- 7 · Impact -->
+	<CaseSection
+		eyebrow="07 · Impact"
+		title="Task completion rose from 30% to 80%, with 7 in 10 preferring the redesign."
+	>
 		{/* TODO(Ruby): 2–3 sentences on who relies on DataShare and what's easier for them now. */}
 		<p class="todo-copy">
 			TODO: 2–3 sentences on who relies on DataShare and what's easier for them now.
 		</p>
 	</CaseSection>
 
-	<!-- 7 · What I learned -->
-	<CaseSection eyebrow="07 · What I learned" title="Design from evidence, not assumptions.">
+	<!-- 8 · Reflection -->
+	<CaseSection
+		eyebrow="08 · Reflection"
+		title="Good design isn't about removing more. It's about understanding what matters."
+	>
 		<p>
 			This project challenged my initial understanding of simplicity. I assumed that removing
 			content would make the experience easier to navigate, but usability testing revealed that
