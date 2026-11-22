@@ -1,32 +1,20 @@
 ---
-// A clickable mock of the DataShare homepage in a browser frame. Visitors switch between the
-// tested build and the launched site, open the real menus, run the one supported search
-// ("mental health") through to a data page, and can turn on tags that mark what changed.
+// A clickable mock of the launched DataShare homepage in a browser frame. Visitors open the
+// real menus, run the one supported search ("mental health") through to a data page, and can
+// turn on tags that mark what changed after testing.
 import CroppedImage from "./CroppedImage.astro";
-import { versions, search, indicator, type Item } from "../data/datashare-site";
+import { menus, search, indicator, type Item } from "../data/datashare-site";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
 
-const labels = { first: "Tested build", final: "Launched site" } as const;
-
-// Each version's data tile, cropped from a full-page screenshot of that version.
-const tiles = {
-	first: {
-		src: img("first-build-full.jpg"),
-		width: 1515,
-		height: 2196,
-		cropTop: 28.3,
-		cropBottom: 50.2,
-		alt: "Data Spotlight tile on the tested build: Breast Cancer Awareness, 143.9 cases per 100,000 females, comparison icons, and a county map.",
-	},
-	final: {
-		src: img("staging-full.jpg"),
-		width: 1514,
-		height: 1562,
-		cropTop: 42.7,
-		cropBottom: 26.2,
-		alt: "Monthly Focus tile on the launched site: Food Insecurity, 21.7% of households receiving SNAP with children, comparison icons, and a map of Santa Cruz.",
-	},
+// The launched site's data tile, cropped from a full-page screenshot.
+const tile = {
+	src: img("staging-full.jpg"),
+	width: 1514,
+	height: 1562,
+	cropTop: 42.7,
+	cropBottom: 26.2,
+	alt: "Monthly Focus tile on the launched site: Food Insecurity, 21.7% of households receiving SNAP with children, comparison icons, and a map of Santa Cruz.",
 };
 
 const shortcuts = ["Recently Added Indicators", "Demographics Dashboard", "Frequently Asked Questions"];
@@ -34,17 +22,8 @@ const shortcuts = ["Recently Added Indicators", "Demographics Dashboard", "Frequ
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
 
-<figure class="sx bleed" data-sx data-version="final" data-changes="false" data-view="home">
+<figure class="sx bleed" data-sx data-changes="false" data-view="home">
 	<div class="sx-controls">
-		<div class="sx-switch" role="group" aria-label="Choose a version">
-			{
-				versions.map((v) => (
-					<button type="button" data-sx-version={v.id} aria-pressed={v.id === "final" ? "true" : "false"}>
-						{labels[v.id]}
-					</button>
-				))
-			}
-		</div>
 		<button type="button" class="sx-changes" data-sx-changes aria-pressed="false">
 			<span class="sx-changes-box" aria-hidden="true"></span>
 			Show what changed
@@ -64,42 +43,31 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 				</button>
 			</header>
 
-			{
-				versions.map((v) => (
-					<nav class="sx-nav" data-for={v.id} aria-label={`${labels[v.id]} menu`}>
-						<ul>
-							{v.menus.map((m) => {
-								const id = `sx-${v.id}-${slug(m.name)}`;
-								return (
-									<li class="sx-menu">
-										<button type="button" aria-expanded="false" aria-controls={id} data-sx-menu>
-											{m.name} <span aria-hidden="true">▾</span>
-											{m.tag && <span class="sx-tag">{m.tag}</span>}
-										</button>
-										<div class="sx-dropdown" id={id} hidden>
-											<ul>
-												{m.items.map((item: Item) => (
-													<li>
-														{item.name}
-														{item.tag && <span class="sx-tag">{item.tag}</span>}
-														{item.children && (
-															<ul class="sx-sub">
-																{item.children.map((c) => (
-																	<li>{c.name}</li>
-																))}
-															</ul>
-														)}
-													</li>
-												))}
-											</ul>
-										</div>
-									</li>
-								);
-							})}
-						</ul>
-					</nav>
-				))
-			}
+			<nav class="sx-nav" aria-label="DataShare menu">
+				<ul>
+					{menus.map((m) => {
+						const id = `sx-${slug(m.name)}`;
+						return (
+							<li class="sx-menu">
+								<button type="button" aria-expanded="false" aria-controls={id} data-sx-menu>
+									{m.name} <span aria-hidden="true">▾</span>
+									{m.tag && <span class="sx-tag">{m.tag}</span>}
+								</button>
+								<div class="sx-dropdown" id={id} hidden>
+									<ul>
+										{m.items.map((item: Item) => (
+											<li>
+												{item.name}
+												{item.tag && <span class="sx-tag">{item.tag}</span>}
+											</li>
+										))}
+									</ul>
+								</div>
+							</li>
+						);
+					})}
+				</ul>
+			</nav>
 
 			<!-- Home -->
 			<div class="sx-view" data-sx-view="home">
@@ -119,28 +87,24 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 							<button type="button" data-sx-try>Try “mental health”</button>
 						</p>
 					</form>
-					<div class="sx-shortcuts" data-for="final">
+					<div class="sx-shortcuts">
 						<span class="sx-tag sx-tag-block">New: most-searched first</span>
 						<ul>
 							{shortcuts.map((s) => <li>{s}</li>)}
 						</ul>
 					</div>
 				</div>
-				{
-					(["first", "final"] as const).map((id) => (
-						<div class="sx-tile" data-for={id}>
-							<CroppedImage
-								src={tiles[id].src}
-								alt={tiles[id].alt}
-								width={tiles[id].width}
-								height={tiles[id].height}
-								cropTop={tiles[id].cropTop}
-								cropBottom={tiles[id].cropBottom}
-								radius="0"
-							/>
-						</div>
-					))
-				}
+				<div class="sx-tile">
+					<CroppedImage
+						src={tile.src}
+						alt={tile.alt}
+						width={tile.width}
+						height={tile.height}
+						cropTop={tile.cropTop}
+						cropBottom={tile.cropBottom}
+						radius="0"
+					/>
+				</div>
 			</div>
 
 			<!-- Search results -->
@@ -196,7 +160,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		</div>
 	</div>
 
-	<figcaption class="sx-hint">Open a menu, search “mental health,” or switch versions.</figcaption>
+	<figcaption class="sx-hint">Open a menu or search “mental health.”</figcaption>
 	<p class="sr-only" aria-live="polite" data-sx-live></p>
 </figure>
 
@@ -223,16 +187,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 			views.forEach((v) => (v.hidden = v.dataset.sxView !== view));
 			announce(message);
 		}
-
-		// Version switch
-		const versionButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-sx-version]")];
-		versionButtons.forEach((b) =>
-			b.addEventListener("click", () => {
-				root.dataset.version = b.dataset.sxVersion!;
-				versionButtons.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-				show("home", `Showing the ${b.textContent!.trim().toLowerCase()} homepage.`);
-			}),
-		);
 
 		// Change tags
 		const changes = root.querySelector<HTMLButtonElement>("[data-sx-changes]")!;
@@ -320,31 +274,16 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
 	}
 
-	/* Version-specific parts: only the current version's show. */
-	.sx[data-version="first"] [data-for="final"],
-	.sx[data-version="final"] [data-for="first"] {
-		display: none;
-	}
-
 	/* ---------- Controls above the browser ---------- */
 	.sx-controls {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--space-2);
 		margin-bottom: var(--space-2);
 	}
 
-	.sx-switch {
-		display: inline-flex;
-		padding: 0.25rem;
-		border: 1px solid var(--color-line);
-		border-radius: 999px;
-		background: #fff;
-	}
-
-	.sx-switch button,
 	.sx-changes {
 		min-height: 44px;
 		padding: 0 var(--space-2);
@@ -356,11 +295,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		font-weight: 600;
 		color: var(--color-ink-soft);
 		cursor: pointer;
-	}
-
-	.sx-switch button[aria-pressed="true"] {
-		background: var(--color-ink);
-		color: #fff;
 	}
 
 	.sx-changes {
@@ -593,11 +527,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		gap: var(--space-2);
 		padding: var(--space-3) var(--space-3);
 		background: var(--sx-band);
-	}
-
-	.sx[data-version="first"] .sx-band {
-		grid-template-columns: 1fr;
-		background: #9fb1c4;
 	}
 
 	.sx-hero {
