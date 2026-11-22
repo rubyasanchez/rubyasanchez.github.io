@@ -1,9 +1,9 @@
 // Content for the interactive DataShare homepage in the case study (SiteExplorer).
-// Menus are the launched site's real navigation; tags mark what changed after testing.
+// Menus are the launched site's real navigation.
 // Search and data-page values are from screenshots of the live site.
 
-export type Item = { name: string; tag?: string; children?: Item[] };
-export type Menu = { name: string; tag?: string; items: Item[] };
+export type Item = { name: string; children?: Item[] };
+export type Menu = { name: string; items: Item[] };
 
 export const menus: Menu[] = [
 	{
@@ -20,7 +20,6 @@ export const menus: Menu[] = [
 	},
 	{
 		name: "Data Spotlights",
-		tag: "Restored",
 		items: [
 			{ name: "Economic Outlook" },
 			{ name: "Environmental Conservation" },

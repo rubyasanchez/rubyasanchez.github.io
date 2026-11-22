@@ -1,20 +1,21 @@
 ---
 // A clickable mock of the launched DataShare homepage in a browser frame. Visitors open the
-// real menus, run the one supported search ("mental health") through to a data page, and can
-// turn on tags that mark what changed after testing.
+// real menus, scroll the full homepage, and run the one supported search ("mental health")
+// through to a data page.
 import CroppedImage from "./CroppedImage.astro";
 import { menus, search, indicator, type Item } from "../data/datashare-site";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
 
-// The launched site's data tile, cropped from a full-page screenshot.
+// Everything below the hero on the launched homepage (data tile, partners, footer), cropped
+// from a full-page screenshot.
 const tile = {
 	src: img("staging-full.jpg"),
 	width: 1514,
 	height: 1562,
 	cropTop: 42.7,
-	cropBottom: 26.2,
-	alt: "Monthly Focus tile on the launched site: Food Insecurity, 21.7% of households receiving SNAP with children, comparison icons, and a map of Santa Cruz.",
+	cropBottom: 0.6,
+	alt: "The rest of the launched homepage: a Monthly Focus tile on food insecurity (21.7% of households receiving SNAP with children) with comparison icons and a map of Santa Cruz, a row of partner logos, and the footer.",
 };
 
 const shortcuts = ["Recently Added Indicators", "Demographics Dashboard", "Frequently Asked Questions"];
@@ -22,14 +23,7 @@ const shortcuts = ["Recently Added Indicators", "Demographics Dashboard", "Frequ
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 ---
 
-<figure class="sx bleed" data-sx data-changes="false" data-view="home">
-	<div class="sx-controls">
-		<button type="button" class="sx-changes" data-sx-changes aria-pressed="false">
-			<span class="sx-changes-box" aria-hidden="true"></span>
-			Show what changed
-		</button>
-	</div>
-
+<figure class="sx bleed" data-sx data-view="home">
 	<div class="sx-browser">
 		<div class="sx-bar" aria-hidden="true">
 			<span class="sx-dots"><i></i><i></i><i></i></span>
@@ -51,14 +45,12 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 							<li class="sx-menu">
 								<button type="button" aria-expanded="false" aria-controls={id} data-sx-menu>
 									{m.name} <span aria-hidden="true">▾</span>
-									{m.tag && <span class="sx-tag">{m.tag}</span>}
 								</button>
 								<div class="sx-dropdown" id={id} hidden>
 									<ul>
 										{m.items.map((item: Item) => (
 											<li>
 												{item.name}
-												{item.tag && <span class="sx-tag">{item.tag}</span>}
 											</li>
 										))}
 									</ul>
@@ -88,7 +80,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 						</p>
 					</form>
 					<div class="sx-shortcuts">
-						<span class="sx-tag sx-tag-block">New: most-searched first</span>
 						<ul>
 							{shortcuts.map((s) => <li>{s}</li>)}
 						</ul>
@@ -188,15 +179,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 			announce(message);
 		}
 
-		// Change tags
-		const changes = root.querySelector<HTMLButtonElement>("[data-sx-changes]")!;
-		changes.addEventListener("click", () => {
-			const on = changes.getAttribute("aria-pressed") !== "true";
-			changes.setAttribute("aria-pressed", String(on));
-			root.dataset.changes = String(on);
-			announce(on ? "Change tags shown." : "Change tags hidden.");
-		});
-
 		// Menus
 		root.querySelectorAll<HTMLButtonElement>("[data-sx-menu]").forEach((b) => {
 			const panel = document.getElementById(b.getAttribute("aria-controls")!)!;
@@ -266,72 +248,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		--sx-teal: #1d6f7c;
 		--sx-band: #b9c8e2;
 		--sx-dark: #343a40;
-		--sx-tag: #a9541f;
 		margin-block: var(--space-3) 0;
 	}
 
 	:global(.case-copy) .sx.bleed {
 		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
-	}
-
-	/* ---------- Controls above the browser ---------- */
-	.sx-controls {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: flex-end;
-		gap: var(--space-2);
-		margin-bottom: var(--space-2);
-	}
-
-	.sx-changes {
-		min-height: 44px;
-		padding: 0 var(--space-2);
-		border: 0;
-		border-radius: 999px;
-		background: transparent;
-		font: inherit;
-		font-size: var(--text-sm);
-		font-weight: 600;
-		color: var(--color-ink-soft);
-		cursor: pointer;
-	}
-
-	.sx-changes {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		border: 1px solid var(--color-line);
-		background: #fff;
-	}
-
-	.sx-changes-box {
-		display: grid;
-		place-items: center;
-		width: 1.125rem;
-		height: 1.125rem;
-		border: 2px solid var(--color-ink-faint);
-		border-radius: 4px;
-	}
-
-	.sx-changes[aria-pressed="true"] {
-		border-color: var(--sx-tag);
-		color: var(--color-ink);
-	}
-
-	.sx-changes[aria-pressed="true"] .sx-changes-box {
-		border-color: var(--sx-tag);
-		background: var(--sx-tag);
-	}
-
-	.sx-changes[aria-pressed="true"] .sx-changes-box::after {
-		content: "";
-		width: 0.3rem;
-		height: 0.55rem;
-		margin-top: -0.1rem;
-		border: solid #fff;
-		border-width: 0 2px 2px 0;
-		transform: rotate(45deg);
 	}
 
 	.sx button:focus-visible,
@@ -493,31 +414,6 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 		padding: 0.125rem 0.5rem;
 		font-size: 0.8125rem;
 		color: #666;
-	}
-
-	/* Change tags: hidden until "Show what changed" is on. */
-	.sx-tag {
-		display: none;
-		margin-left: 0.375rem;
-		padding: 0 0.4rem;
-		border-radius: 999px;
-		background: var(--sx-tag);
-		font-family: var(--font-sans);
-		font-size: 0.6875rem;
-		font-weight: 700;
-		letter-spacing: 0.02em;
-		line-height: 1.5;
-		text-transform: none;
-		white-space: nowrap;
-		color: #fff;
-	}
-
-	.sx[data-changes="true"] .sx-tag {
-		display: inline-block;
-	}
-
-	.sx-tag-block {
-		margin: 0 0 0.5rem;
 	}
 
 	/* Home */
