@@ -7,6 +7,7 @@ import DirectionGrid from "../../components/DirectionGrid.astro";
 import ImageSlot from "../../components/ImageSlot.astro";
 import CalloutShot from "../../components/CalloutShot.astro";
 import StepStrip from "../../components/StepStrip.astro";
+import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
 const video = (name: string) => img(`video/${name}`);
@@ -225,29 +226,34 @@ const findings: Finding[] = [
 
 	<!-- 1 · The problem -->
 	<CaseSection eyebrow="01 · The problem" title="The data was there. People couldn't find it.">
-		<p>
-			The homepage led with photos and events instead of data, so visitors didn’t know where to
-			begin.
-		</p>
-		<p>
-			I conducted a UX audit and competitive analysis of other public data platforms. Three
-			problems stood out:
-		</p>
-		<ol class="points">
-			<li>
-				<strong>Confusing labels</strong>
-				Similar menu items, such as “Data” and “Data Spotlight,” made it unclear where to find
-				information.
-			</li>
-			<li>
-				<strong>Competing content</strong>
-				Dense homepage content hid the platform's primary purpose.
-			</li>
-			<li>
-				<strong>Fragmented navigation</strong>
-				Multiple routes and labels led to the same destinations, creating unnecessary complexity.
-			</li>
-		</ol>
+		<p>My UX audit of the original homepage showed why visitors didn’t know where to begin.</p>
+		<AnnotatedSplit
+			src={img("original-homepage.jpg")}
+			alt="The original DataShare homepage: five menus including Data and Data Spotlight, a photo collage beside a health assessment banner, a large photo with an intro paragraph, a box of five shortcut links, a Spanish-language button, a local reports carousel, and a Need Help Navigating This Site banner."
+			width={2238}
+			height={5152}
+			cropBottom={48}
+			items={[
+				{
+					x: 41.5,
+					y: 7.3,
+					title: "Confusing labels",
+					text: "“Data” and “Data Spotlight” sounded the same, so visitors had to guess.",
+				},
+				{
+					x: 25.5,
+					y: 12,
+					title: "Competing content",
+					text: "Photos and events filled the homepage and crowded out the data.",
+				},
+				{
+					x: 72,
+					y: 18.8,
+					title: "Fragmented navigation",
+					text: "Several menus and links led to the same pages, with no clear starting point.",
+				},
+			]}
+		/>
 	</CaseSection>
 
 	<!-- 2 · The initial redesign -->
