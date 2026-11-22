@@ -1,8 +1,12 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
-import WireframeStepper from "../../components/WireframeStepper.astro";
 import ClipTabs from "../../components/ClipTabs.astro";
+import BeforeAfterMini from "../../components/BeforeAfterMini.astro";
+import DirectionGrid from "../../components/DirectionGrid.astro";
+import ImageSlot from "../../components/ImageSlot.astro";
+import CalloutShot from "../../components/CalloutShot.astro";
+import StepStrip from "../../components/StepStrip.astro";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
 const video = (name: string) => img(`video/${name}`);
@@ -234,64 +238,138 @@ const findings: Finding[] = [
 	<!-- 2 · The initial redesign -->
 	<CaseSection eyebrow="02 · The initial redesign" title="I redesigned around search and real data.">
 		<p>
-			My audit and competitor research pointed to one fix:
-			<strong>cut the clutter so the data comes first.</strong>
+			My audit and competitor research pointed to one fix: <strong>cut the clutter so the data comes first.</strong>
 		</p>
-		<ol class="points">
-			<li>
-				<strong>Shorter, clearer menu</strong>
-				Fewer items, plainer labels.
-			</li>
-			<li>
-				<strong>Search front and center</strong>
-				The first thing you see.
-			</li>
-			<li>
-				<strong>Real data up top</strong>
-				Live indicators instead of photos.
-			</li>
-		</ol>
+		<div class="principles">
+			<BeforeAfterMini
+				num={1}
+				title="Shorter, clearer menu"
+				note="Fewer items, plainer labels."
+				before={{ label: "Original · 5 menus" }}
+				after={{ label: "First build · 4 menus" }}
+			>
+				<ul slot="before" class="menu-list" aria-label="Original menu">
+					<li>Data</li>
+					<li>Data Spotlight</li>
+					<li>Local Progress</li>
+					<li>Resources</li>
+					<li>About Us</li>
+				</ul>
+				<ul slot="after" class="menu-list is-after" aria-label="First build menu">
+					<li>Data</li>
+					<li>Local Priorities</li>
+					<li>Resources</li>
+					<li>About</li>
+				</ul>
+			</BeforeAfterMini>
+
+			<BeforeAfterMini
+				num={2}
+				title="Search front and center"
+				note="The first thing you see."
+				before={{
+					label: "Original",
+					src: img("hero-original.jpg"),
+					alt: "Top of the original homepage: logo, five menus, a photo collage and a health assessment banner. The only search is a small box in the top-right corner.",
+					width: 3028,
+					height: 2200,
+					cropBottom: 50.5,
+					highlight: { x: 88.5, y: 4, w: 11.5, h: 8 },
+				}}
+				after={{
+					label: "First build",
+					src: wire("first-build"),
+					alt: "Top of the first build: logo, four menus, and a full-width search bar under Explore Santa Cruz County Data.",
+					width: 1500,
+					height: 1000,
+					cropBottom: 48.5,
+					highlight: { x: 0.8, y: 76, w: 98.4, h: 10.5 },
+				}}
+			/>
+
+			<BeforeAfterMini
+				num={3}
+				title="Real data up top"
+				note="Live indicators instead of photos."
+				before={{
+					label: "Original",
+					src: img("hero-original.jpg"),
+					alt: "The original homepage's photo collage: people at an event, hills, strawberries, farm fields, and the coast.",
+					width: 3028,
+					height: 2200,
+					cropTop: 26.7,
+					cropBottom: 50.8,
+					cropLeft: 6.8,
+					cropRight: 55.9,
+				}}
+				after={{
+					label: "First build",
+					src: wire("first-build"),
+					alt: "The first build's Data Spotlight tile: Breast Cancer Awareness, a short explanation, an indicator picker, and the value 143.9 cases per 100,000 females with comparison icons.",
+					width: 1500,
+					height: 1000,
+					cropTop: 53,
+					cropBottom: 11,
+					cropRight: 50.1,
+				}}
+			/>
+		</div>
+
 		<p>I explored three directions before building one:</p>
-		<WireframeStepper
-			steps={[
+		<DirectionGrid
+			id="directions"
+			cards={[
 				{
-					label: "Path A",
-					title: "Path A: keep the familiar layout",
+					label: "Direction 1",
+					title: "Keep the familiar layout",
 					note: "A cleaned-up version of the original, with four menus, the mission line, an Explore box, and the health assessment banner.",
 					src: wire("path-a"),
-					alt: "Path A wireframe: four menus, a mission quote with a Spanish-language link, an Explore box with Advanced Search, and a 2024 Community Health Assessment banner",
+					alt: "Direction 1 wireframe: four menus, a mission quote with a Spanish-language link, an Explore box with Advanced Search, and a 2024 Community Health Assessment banner",
 					width: 1500,
 					height: 1000,
 				},
 				{
-					label: "Path B",
-					title: "Path B: lead with search",
+					label: "Direction 2",
+					title: "Lead with search",
 					note: "A search-first page asking “What data are you looking for?”, with a Data Spotlight showing a live number and map, and only three menus.",
 					src: wire("path-b"),
-					alt: "Path B wireframe: three menus, a large search box under the question What data are you looking for, and a Data Spotlight with a percentage and a map",
+					alt: "Direction 2 wireframe: three menus, a large search box under the question What data are you looking for, and a Data Spotlight with a percentage and a map",
 					width: 1500,
 					height: 1000,
 				},
 				{
-					label: "Path C",
-					title: "Path C: a mix of both",
-					note: "Path A felt familiar to returning users but kept search in the middle of the page. Path B put search first for new users but dropped Local Priorities from the menu. I realized it needed both: A's fuller menu with B's search and live data.",
+					label: "Direction 3",
+					title: "A mix of both",
+					note: "Direction 1 felt familiar to returning users but kept search in the middle of the page. Direction 2 put search first for new users but dropped Local Priorities from the menu. I realized it needed both: Direction 1's fuller menu with Direction 2's search and live data.",
 					src: wire("path-c"),
-					alt: "Path C wireframe: four menus, an Explore Santa Cruz County Data search box with Advanced Search, and a Data Spotlight with a percentage and a map",
+					alt: "Direction 3 wireframe: four menus, an Explore Santa Cruz County Data search box with Advanced Search, and a Data Spotlight with a percentage and a map",
 					width: 1500,
 					height: 1000,
 				},
 				{
 					label: "First build",
-					title: "First build: on Conduent's staging site",
-					note: "Path C, built. This is the version I tested.",
+					title: "Direction 3, built on Conduent's staging site",
+					note: "This is the version I tested.",
+					// TODO(Ruby): one line on why Direction 3 won.
+					why: "TODO: one line on why Direction 3 won.",
 					src: wire("first-build"),
-					alt: "The first iteration built on the staging site, with numbered markers on the shorter menu, the search bar, and a Data Spotlight on breast cancer awareness with a map",
+					alt: "The first iteration built on the staging site: four menus, a search bar, and a Data Spotlight on breast cancer awareness with a map",
 					width: 1500,
 					height: 1000,
+					chosen: true,
 				},
 			]}
 		/>
+
+		<figure class="tested-shot">
+			<figcaption class="tested-label">Version tested against the original</figcaption>
+			{/* TODO(Ruby): supply the screenshot of the tested version, then pass src/width/height. */}
+			<ImageSlot
+				alt="The version of the redesign tested against the original site"
+				todo="Full-width screenshot of the tested first build, top of page through the Data Spotlight tile (about 16:10)."
+				ratio={16 / 10}
+			/>
+		</figure>
 	</CaseSection>
 
 	<!-- 3 · Usability testing -->
@@ -424,6 +502,19 @@ const findings: Finding[] = [
 		<p>
 			The redesign launched on the live DataShare site. Here's how someone finds data on it today.
 		</p>
+		<CalloutShot
+			src={img("staging-full.jpg")}
+			alt="The final redesigned homepage: five menus including Data Spotlights, a search bar under Explore Santa Cruz County Data, three shortcut links (Recently Added Indicators, Demographics Dashboard, Frequently Asked Questions), and a Monthly Focus data tile with a map."
+			width={1514}
+			height={1562}
+			cropBottom={26}
+			callouts={[
+				{ x: 37.8, y: 17.4, labelX: 26, labelY: 7, align: "left", text: "Data Spotlights restored to main menu (from P1)" },
+				{ x: 75.8, y: 28.8, labelX: 70, labelY: 9, align: "right", text: "Shortcut links ordered by search volume, most-used first" },
+				// TODO(Ruby): confirm the element pin 3 should point at (currently the left end of the search bar, whose placeholder reads "Search with keywords like housing, mental health, or diabetes").
+				{ x: 2.4, y: 29.8, labelX: 8, labelY: 36, align: "right", text: "Plain-language labels (from P4)" },
+			]}
+		/>
 		<ClipTabs
 			width={1920}
 			height={1200}
@@ -434,6 +525,36 @@ const findings: Finding[] = [
 					poster: video("search-poster.jpg"),
 					alt: "Screen recording of the live site: typing mental health into the homepage search, opening Adults with Likely Serious Psychological Distress from the results, and choosing County to see 19.3%",
 					caption: "On the live site: search “mental health” from the homepage, then open an indicator.",
+				},
+			]}
+		/>
+		<StepStrip
+			label="Finding a stat on the live site, step by step"
+			steps={[
+				{
+					title: "Search “mental health”",
+					src: video("search-poster.jpg"),
+					alt: "The homepage search box: Search with keywords like housing, mental health, or diabetes",
+					width: 1920,
+					height: 1200,
+					cropTop: 38,
+					cropBottom: 29,
+					cropLeft: 2.5,
+					cropRight: 27,
+				},
+				{
+					title: "Results",
+					src: img("deck/search-results.jpg"),
+					alt: "Search results for mental health: 55 indicators, with Adults with Likely Serious Psychological Distress highlighted one click from the search bar",
+					width: 2000,
+					height: 609,
+				},
+				{
+					title: "Indicator page",
+					src: img("deck/indicator-result.jpg"),
+					alt: "The indicator page for Adults with Likely Serious Psychological Distress: 19.3% for Santa Cruz County, 2022–2024, compared with California at 14.6% and the prior value of 18.1%",
+					width: 2000,
+					height: 708,
 				},
 			]}
 		/>
@@ -851,6 +972,57 @@ const findings: Finding[] = [
 
 	.points.is-pair {
 		grid-template-columns: repeat(2, 1fr);
+	}
+
+	/* ---------- Design principles as before / after pairs ---------- */
+	.principles {
+		display: grid;
+		gap: var(--space-4);
+		margin: var(--space-3) 0 var(--space-4);
+	}
+
+	/* A plain stand-in for a nav menu: items stacked, one per row. */
+	.menu-list {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		margin: 0;
+		border: 1px solid var(--color-line);
+		border-radius: 6px;
+		background: #fff;
+		overflow: hidden;
+	}
+
+	:global(.case-copy) .menu-list li {
+		padding: 0.5rem var(--space-2);
+		border-top: 1px solid var(--color-line);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	:global(.case-copy) .menu-list li:first-child {
+		border-top: 0;
+	}
+
+	:global(.case-copy) .menu-list.is-after li {
+		color: var(--color-accent);
+	}
+
+	.tested-shot {
+		margin: var(--space-4) 0 0;
+	}
+
+	.tested-label {
+		text-align: left;
+		margin-bottom: var(--space-1);
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
 	}
 
 	/* ---------- Turning point ---------- */

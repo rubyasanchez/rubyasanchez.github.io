@@ -8,6 +8,9 @@ interface Props {
 	cropTop?: number;
 	cropBottom?: number;
 	cropX?: number;
+	/** Asymmetric side crops; each falls back to cropX. */
+	cropLeft?: number;
+	cropRight?: number;
 	/** Corner radius of the visible frame, e.g. to match a device outline. */
 	radius?: string;
 	loading?: "eager" | "lazy";
@@ -22,13 +25,15 @@ const {
 	cropTop = 0,
 	cropBottom = 0,
 	cropX = 0,
+	cropLeft = cropX,
+	cropRight = cropX,
 	radius = "6px",
 	loading = "lazy",
 	class: className,
 } = Astro.props;
 
 const visibleY = 100 - cropTop - cropBottom;
-const visibleX = 100 - 2 * cropX;
+const visibleX = 100 - cropLeft - cropRight;
 const visibleW = (width * visibleX) / 100;
 const visibleH = (height * visibleY) / 100;
 const frameStyle = [
@@ -36,7 +41,7 @@ const frameStyle = [
 	`--ratio: ${visibleW / visibleH}`,
 	`--img-w: ${(100 / visibleX) * 100}%`,
 	`--img-h: ${(100 / visibleY) * 100}%`,
-	`--img-left: ${(-cropX / visibleX) * 100}%`,
+	`--img-left: ${(-cropLeft / visibleX) * 100}%`,
 	`--img-top: ${(-cropTop / visibleY) * 100}%`,
 	`border-radius: ${radius}`,
 ].join("; ");

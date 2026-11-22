@@ -1,0 +1,136 @@
+---
+// A short task flow as a row of numbered screens joined by arrows (stacked on phones).
+// Any step without a src shows as a TODO placeholder.
+import ImageSlot from "./ImageSlot.astro";
+
+type Step = {
+	title: string;
+	src?: string;
+	alt: string;
+	width?: number;
+	height?: number;
+	cropTop?: number;
+	cropBottom?: number;
+	cropLeft?: number;
+	cropRight?: number;
+	todo?: string;
+};
+
+interface Props {
+	steps: Step[];
+	label?: string;
+	/** Placeholder shape (width / height) for steps without an image yet. */
+	ratio?: number;
+}
+
+const { steps, label = "Steps", ratio = 2.4 } = Astro.props;
+---
+
+<ol class="ss bleed" aria-label={label}>
+	{
+		steps.map((step, i) => (
+			<li class="ss-step">
+				<span class="ss-title">
+					<span class="ss-num" aria-hidden="true">{i + 1}</span>
+					{step.title}
+				</span>
+				<ImageSlot
+					class="ss-frame"
+					src={step.src}
+					alt={step.alt}
+					width={step.width}
+					height={step.height}
+					cropTop={step.cropTop}
+					cropBottom={step.cropBottom}
+					cropLeft={step.cropLeft}
+					cropRight={step.cropRight}
+					todo={step.todo}
+					ratio={ratio}
+				/>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.ss {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: var(--space-4);
+		margin-block: var(--space-3) 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Same width as the video above it. */
+	:global(.case-copy) .ss.bleed {
+		--bleed-w: min(56rem, 100vw - 2 * var(--space-3));
+	}
+
+	:global(.case-copy) .ss-step {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		padding: 0;
+		min-width: 0;
+	}
+
+	:global(.case-copy) .ss-step::before {
+		content: none;
+	}
+
+	/* An arrow in the gap before every step after the first. */
+	:global(.case-copy) .ss-step + .ss-step::after {
+		content: "→";
+		position: absolute;
+		left: calc(-1 * var(--space-4) / 2);
+		top: 50%;
+		transform: translate(-50%, 0);
+		font-size: var(--text-lg);
+		font-weight: 700;
+		color: var(--ds-orange, var(--color-accent));
+	}
+
+	.ss-title {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+
+	.ss-num {
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		background: var(--color-accent);
+		color: var(--color-accent-ink, #fff);
+		font-size: var(--text-label);
+		font-weight: 700;
+	}
+
+	.ss-step :global(.ss-frame) {
+		border: 1px solid var(--color-line);
+		background: #fff;
+	}
+
+	@media (max-width: 40rem) {
+		.ss {
+			grid-auto-flow: row;
+			grid-template-columns: 1fr;
+			gap: var(--space-4);
+		}
+
+		:global(.case-copy) .ss-step + .ss-step::after {
+			content: "↓";
+			left: 50%;
+			top: calc(-1 * var(--space-4) / 2);
+			transform: translate(-50%, -50%);
+		}
+	}
+</style>
