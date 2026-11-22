@@ -3,7 +3,6 @@ import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import ClipTabs from "../../components/ClipTabs.astro";
 import DirectionViewer, { type Direction } from "../../components/DirectionViewer.astro";
-import CalloutShot from "../../components/CalloutShot.astro";
 import StepStrip from "../../components/StepStrip.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
 import RenameList, { type Row as RenameRow } from "../../components/RenameList.astro";
@@ -461,19 +460,6 @@ const renames: RenameRow[] = [
 		<p>
 			The redesign launched on the live DataShare site. Here's how someone finds data on it today.
 		</p>
-		<CalloutShot
-			src={img("staging-full.jpg")}
-			alt="The final redesigned homepage: five menus including Data Spotlights, a search bar under Explore Santa Cruz County Data, three shortcut links (Recently Added Indicators, Demographics Dashboard, Frequently Asked Questions), and a Monthly Focus data tile with a map."
-			width={1514}
-			height={1562}
-			cropBottom={26}
-			callouts={[
-				{ x: 37.8, y: 17.4, labelX: 26, labelY: 7, align: "left", text: "Data Spotlights restored to main menu (from P1)" },
-				{ x: 75.8, y: 28.8, labelX: 70, labelY: 9, align: "right", text: "Shortcut links ordered by search volume, most-used first" },
-				// TODO(Ruby): confirm the element pin 3 should point at (currently the left end of the search bar, whose placeholder reads "Search with keywords like housing, mental health, or diabetes").
-				{ x: 2.4, y: 29.8, labelX: 8, labelY: 36, align: "right", text: "Plain-language labels (from P4)" },
-			]}
-		/>
 		<ClipTabs
 			width={1920}
 			height={1200}
