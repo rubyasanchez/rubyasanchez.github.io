@@ -16,8 +16,8 @@ const wire = (name: string) => img(`wireframes/${name}.jpg`);
 type Metric = { value: string; label: string };
 
 const heroMetrics: Metric[] = [
-	{ value: "30% → 80%", label: "task completion" },
-	{ value: "70%", label: "participants preferred the redesign" },
+	{ value: "30% → 80%", label: "found how many county residents are 65–74" },
+	{ value: "7 of 10", label: "preferred the redesign" },
 	{ value: "Live", label: "launched on datasharescc.org" },
 ];
 
@@ -69,7 +69,7 @@ const studySetup = [
 // Headline results (deck slide 44: 3/10 → 8/10 on the demographics task; 7 of 10 preferred).
 const resultMetrics: Metric[] = [
 	{ value: "30% → 80%", label: "completed the demographics task" },
-	{ value: "70%", label: "preferred the redesign" },
+	{ value: "7 of 10", label: "preferred the redesign" },
 ];
 
 // New vs. returning. 75% = 3 of 4 (deck slide 44). 83% = 5 of 6 (Ruby's one-pager; not in the deck).
@@ -136,7 +136,9 @@ const findings: Finding[] = [
 >
 	<Fragment slot="hero">
 		<div class="hero">
-			<p class="hero-eyebrow reveal" style="--i:1">UX Design Internship · DataShare Santa Cruz County</p>
+			<p class="hero-eyebrow reveal" style="--i:1">
+				UX Design Internship · <a href="https://datasharescc.org">DataShare Santa Cruz County</a>
+			</p>
 			<h1 class="hero-title reveal" style="--i:2">
 				Making community data <span class="hero-mark">easier to find.</span>
 			</h1>
@@ -145,6 +147,7 @@ const findings: Finding[] = [
 				homepage and navigation for first-time and returning users, tested it against the original,
 				and shipped it.
 			</p>
+			<h2 class="hero-group-label reveal" style="--i:4">Results</h2>
 			<dl class="metrics hero-metrics reveal" style="--i:4">
 				{
 					heroMetrics.map((m) => (
@@ -155,6 +158,7 @@ const findings: Finding[] = [
 					))
 				}
 			</dl>
+			<h2 class="hero-group-label reveal" style="--i:5">Project details</h2>
 			<dl class="hero-facts reveal" style="--i:5">
 				{
 					facts.map((f) => (
@@ -629,6 +633,34 @@ const findings: Finding[] = [
 		color: var(--color-accent);
 	}
 
+	.hero-eyebrow a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+
+	.hero-eyebrow a:hover {
+		text-decoration-thickness: 2px;
+	}
+
+	.hero-eyebrow a:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	/* Small labels that separate the results from the project details. */
+	.hero-group-label {
+		margin-top: var(--space-4);
+		font-family: var(--font-sans);
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
 	.hero-title {
 		margin-top: var(--space-2);
 		font-size: clamp(2.75rem, 1.6rem + 4vw, 4.5rem);
@@ -660,34 +692,46 @@ const findings: Finding[] = [
 
 	.metrics.hero-metrics {
 		grid-template-columns: 1.35fr 1fr 1fr;
-		margin-block: var(--space-4) 0;
+		margin-block: var(--space-1) 0;
 	}
 
 	.hero-metrics dt {
 		white-space: nowrap;
 	}
 
+	/* One compact, wrapping line: Role · Team · Timeline · Methods. */
 	.hero-facts {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: var(--space-3);
-		margin: var(--space-3) 0 0;
-		padding-top: var(--space-3);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0;
+		margin: var(--space-1) 0 0;
+		padding-top: var(--space-1);
 		border-top: 1px solid var(--color-line);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+		color: var(--color-ink-soft);
 	}
 
-	.hero-facts dt {
-		font-size: var(--text-label);
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+	.hero-facts div {
+		display: inline;
+	}
+
+	/* The dot trails each item, so a wrapped line never starts with one. */
+	.hero-facts div:not(:last-child)::after {
+		content: "·";
+		margin-inline: 0.625rem;
 		color: var(--color-ink-faint);
 	}
 
+	.hero-facts dt,
 	.hero-facts dd {
-		margin: 0.375rem 0 0;
-		font-size: var(--text-body);
-		line-height: 1.45;
+		display: inline;
+		margin: 0;
+	}
+
+	.hero-facts dt {
+		margin-right: 0.375rem;
+		font-weight: 700;
 		color: var(--color-ink);
 	}
 
@@ -879,7 +923,6 @@ const findings: Finding[] = [
 
 	@media (max-width: 40rem) {
 		.metrics.hero-metrics,
-		.hero-facts,
 		.hero-pair {
 			grid-template-columns: 1fr;
 		}
