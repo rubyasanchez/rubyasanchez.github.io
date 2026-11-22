@@ -86,6 +86,8 @@ type Finding = {
 	meant: string;
 	changed: string;
 	image?: { id: string; src: string; alt: string; width: number; height: number };
+	/** Jargon → plain English, shown as a small before/after table. */
+	voice?: { before: string; after: string }[];
 };
 
 const findings: Finding[] = [
@@ -117,6 +119,12 @@ const findings: Finding[] = [
 		meant: "Labels made sense to the organization, not to visitors.",
 		changed:
 			"A brand voice guide and a checklist for every page: plain labels, menus that match page titles, 12pt minimum text.",
+		// TODO(Ruby): fill in the plain-English replacements, and add or remove rows.
+		voice: [
+			{ before: "Indicator", after: "TODO" },
+			{ before: "TODO", after: "TODO" },
+			{ before: "TODO", after: "TODO" },
+		],
 		image: {
 			id: "voice",
 			src: img("deck/brand-voice.jpg"),
@@ -213,11 +221,16 @@ const findings: Finding[] = [
 	</Fragment>
 
 	<!-- 1 · The problem -->
-	<CaseSection eyebrow="01 · The problem" title="The data was there. People couldn't find it.">
+	<CaseSection eyebrow="01 · The problem" title="475 indicators, and 7 in 10 people still couldn't find a basic stat.">
 		<p>
 			DataShare had <strong>475+ community indicators</strong>, but its homepage prioritized photos
 			and events over data, so users didn't know where to begin.
 		</p>
+		{/* TODO(Ruby): one short participant frustration quote, and who said it. */}
+		<blockquote class="quote is-todo">
+			<p>“TODO: short participant frustration quote.”</p>
+			<cite>TODO: participant</cite>
+		</blockquote>
 		<p>
 			I conducted a UX audit and competitive analysis of other public data platforms. Three
 			problems stood out:
@@ -379,7 +392,7 @@ const findings: Finding[] = [
 	<!-- 3 · Usability testing -->
 	<CaseSection
 		eyebrow="03 · Usability testing"
-		title="Most preferred the redesign, but the feedback revealed a more nuanced story."
+		title="Same tasks, both sites: completion jumped from 30% to 80%."
 	>
 		<p>
 			I tested my first build against the original site. Each person did the same two tasks on
@@ -422,12 +435,13 @@ const findings: Finding[] = [
 
 		<blockquote class="quote">
 			<p>“I do like the second one better, in the sense that… I'm not overwhelmed by what I'm looking at.”</p>
-			<cite>P10</cite>
+			{/* TODO(Ruby): P10's user type (new or returning) and role. */}
+			<cite>P10, TODO: new or returning user, TODO: role</cite>
 		</blockquote>
 	</CaseSection>
 
 	<!-- 4 · What testing changed -->
-	<CaseSection eyebrow="04 · What testing changed" title="Watching people use it changed what I kept.">
+	<CaseSection eyebrow="04 · What testing changed" title="Simpler didn't mean removing things. It meant making them easier to understand.">
 		<p>
 			I'd treated simplicity as removing things. Testing showed that some of what I removed was
 			how returning users found their way, so I changed the question.
@@ -467,6 +481,25 @@ const findings: Finding[] = [
 								</dd>
 							</div>
 						</dl>
+						{f.voice && (
+							<table class="voice">
+								<caption>Jargon → plain English</caption>
+								<thead>
+									<tr>
+										<th scope="col">Before</th>
+										<th scope="col">After</th>
+									</tr>
+								</thead>
+								<tbody>
+									{f.voice.map((row) => (
+										<tr>
+											<td>{row.before}</td>
+											<td>{row.after}</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						)}
 						{f.image && (
 							<button
 								type="button"
@@ -1153,6 +1186,63 @@ const findings: Finding[] = [
 		margin: 0 0 var(--space-1);
 		font-size: var(--text-label);
 		color: var(--color-ink-faint);
+	}
+
+	/* A placeholder quote still waiting on real words. */
+	.quote.is-todo {
+		border-left-style: dashed;
+	}
+
+	/* ---------- Brand voice: before → after ---------- */
+	.voice {
+		width: 100%;
+		margin-top: var(--space-3);
+		border-collapse: collapse;
+		font-size: var(--text-body);
+	}
+
+	.voice caption {
+		margin-bottom: var(--space-1);
+		text-align: left;
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.voice th,
+	.voice td {
+		width: 50%;
+		padding: 0.625rem var(--space-2);
+		border-bottom: 1px solid var(--color-line);
+		text-align: left;
+	}
+
+	.voice th {
+		font-size: var(--text-sm);
+		font-weight: 600;
+		color: var(--color-ink-faint);
+		background: var(--color-bg-raised);
+	}
+
+	.voice td:first-child {
+		color: var(--color-ink-faint);
+		text-decoration: line-through;
+		text-decoration-color: rgb(95 106 114 / 0.5);
+	}
+
+	.voice td:last-child {
+		position: relative;
+		font-weight: 600;
+		color: var(--color-accent);
+	}
+
+	.voice td:last-child::before {
+		content: "→";
+		position: absolute;
+		left: -0.5rem;
+		color: var(--ds-orange);
 	}
 
 	/* ---------- Finding → meaning → change ---------- */
