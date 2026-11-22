@@ -2,7 +2,7 @@
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import ClipTabs from "../../components/ClipTabs.astro";
-import DirectionGrid from "../../components/DirectionGrid.astro";
+import DirectionViewer, { type Direction } from "../../components/DirectionViewer.astro";
 import CalloutShot from "../../components/CalloutShot.astro";
 import StepStrip from "../../components/StepStrip.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
@@ -54,6 +54,72 @@ const facts = [
 	{
 		label: "Methods",
 		value: "UX Audit, Competitive Analysis, Information Architecture, Prototyping, Usability Testing",
+	},
+];
+
+// Section 02 direction viewer. Region boxes are percentages of each 1500 × 1000 wireframe
+// (top, left, width, height); nudge them here if a highlight doesn't sit right.
+const directions: Direction[] = [
+	{
+		label: "Direction 1",
+		name: "Keep it familiar",
+		summary:
+			"A cleaned-up version of the original. Returning users would recognize it, but search still sat mid-page.",
+		src: wire("path-a"),
+		alt: "Direction 1 wireframe: a four-item menu (Find Data, Local Priorities, Resources, About Us), a mission quote with a Spanish-language link, an intro box with an Explore search field partway down the page, and a 2024 Community Health Assessment banner at the bottom.",
+		width: 1500,
+		height: 1000,
+		traits: [
+			{ text: "Familiar menu, including Local Priorities", good: true, region: "menu" },
+			{ text: "Search sits in the middle of the page", good: false, region: "search" },
+			{ text: "A static banner instead of live data", good: false, region: "data" },
+		],
+		regions: {
+			menu: { top: 12.6, left: 0.5, width: 99, height: 6.8 },
+			search: { top: 59, left: 11, width: 78.5, height: 13.5 },
+			data: { top: 79, left: 4.8, width: 90.4, height: 16 },
+		},
+	},
+	{
+		label: "Direction 2",
+		name: "Lead with search",
+		summary:
+			"A search-first page for new visitors, with live data up top. To make room, Local Priorities came out of the menu.",
+		src: wire("path-b"),
+		alt: "Direction 2 wireframe: a three-item menu (Find Data, Resources, About Us), the question What data are you looking for above a large search box and three shortcut buttons, and a Data Spotlight with a percentage and a map.",
+		width: 1500,
+		height: 1000,
+		traits: [
+			{ text: "Search is the first thing you see", good: true, region: "search" },
+			{ text: "Live data on the homepage", good: true, region: "data" },
+			{ text: "Dropped Local Priorities from the menu", good: false, region: "menu" },
+		],
+		regions: {
+			menu: { top: 12.6, left: 0.5, width: 99, height: 6.8 },
+			search: { top: 22.5, left: 12.5, width: 75, height: 21.5 },
+			data: { top: 57.8, left: 4.8, width: 90.4, height: 36.2 },
+		},
+	},
+	{
+		label: "Direction 3 · built",
+		name: "Combine both",
+		summary:
+			"The fuller menu from Direction 1 with the search and live data from Direction 2. This is the version I tested.",
+		src: wire("path-c"),
+		alt: "Direction 3 wireframe: a four-item menu (Data, Local Priorities, Resources, About), an Explore Santa Cruz County Data box with a full-width search bar near the top, and a Data Spotlight with a percentage, comparison icons, and a map.",
+		width: 1500,
+		height: 1000,
+		traits: [
+			{ text: "Fuller menu, from Direction 1", good: true, region: "menu" },
+			{ text: "Search up top, from Direction 2", good: true, region: "search" },
+			{ text: "Live data up top, from Direction 2", good: true, region: "data" },
+		],
+		regions: {
+			menu: { top: 13.2, left: 0.5, width: 99, height: 6.8 },
+			search: { top: 21.7, left: 4, width: 92, height: 26 },
+			data: { top: 49.8, left: 4, width: 92, height: 45.2 },
+		},
+		tags: { menu: "from 1", search: "from 2", data: "from 2" },
 	},
 ];
 
@@ -266,44 +332,12 @@ const findings: Finding[] = [
 	</CaseSection>
 
 	<!-- 2 · The initial redesign -->
-	<CaseSection eyebrow="02 · The initial redesign" title="I redesigned around search and real data.">
-		<p class="group-label bleed">I explored three directions</p>
-		<DirectionGrid
-			id="directions"
-			cards={[
-				{
-					label: "Direction 1",
-					title: "Keep it familiar",
-					note: "Familiar, but search stayed buried.",
-					src: wire("path-a"),
-					alt: "Direction 1 wireframe: four menus, a mission quote with a Spanish-language link, an Explore box with Advanced Search, and a 2024 Community Health Assessment banner",
-					width: 1500,
-					height: 1000,
-				},
-				{
-					label: "Direction 2",
-					title: "Lead with search",
-					note: "Search-first, but dropped Local Priorities.",
-					src: wire("path-b"),
-					alt: "Direction 2 wireframe: three menus, a large search box under the question What data are you looking for, and a Data Spotlight with a percentage and a map",
-					width: 1500,
-					height: 1000,
-				},
-				{
-					label: "Direction 3",
-					title: "Combine both",
-					note: "Fuller menu, plus search and live data.",
-					src: wire("path-c"),
-					alt: "Direction 3 wireframe: four menus, an Explore Santa Cruz County Data search box with Advanced Search, and a Data Spotlight with a percentage and a map",
-					width: 1500,
-					height: 1000,
-					chosen: true,
-				},
-			]}
-		/>
+	<CaseSection eyebrow="02 · The initial redesign" title="I explored three directions, then combined the best of two.">
+		<DirectionViewer directions={directions} />
 
-		<p class="group-label bleed is-spaced">The version I tested</p>
+		<p class="group-label is-spaced">The version I tested</p>
 		<AnnotatedSplit
+			align="left"
 			src={wire("first-build")}
 			alt="The first build on Conduent's staging site: four menus (Data, Local Priorities, Resources, About), a full-width search bar under Explore Santa Cruz County Data, and a Data Spotlight tile on breast cancer awareness with a value, comparison icons, and a map."
 			width={1500}
@@ -1005,11 +1039,6 @@ const findings: Finding[] = [
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-ink-faint);
-	}
-
-	/* Lines up with the wide visuals it introduces. */
-	:global(.case-copy) .group-label.bleed {
-		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
 	}
 
 	.group-label.is-spaced {

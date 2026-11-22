@@ -1,0 +1,404 @@
+---
+// Compares design directions in one large viewer. A segmented switcher picks the direction;
+// beside its wireframe, a short summary and a list of traits. Hovering, focusing, or tapping
+// a trait highlights the matching region on the wireframe (tap to pin, tap again to unpin).
+// Optional tags label regions, e.g. which earlier direction a part came from.
+
+/** Percentages of the image, so boxes scale with it. */
+export type Region = { top: number; left: number; width: number; height: number };
+
+export type Direction = {
+	label: string;
+	name: string;
+	summary: string;
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+	traits: { text: string; good: boolean; region: string }[];
+	regions: Record<string, Region>;
+	/** Small pills shown on regions for this direction, keyed by region name. */
+	tags?: Record<string, string>;
+};
+
+interface Props {
+	directions: Direction[];
+	/** Which direction shows on load. */
+	initial?: number;
+	hint?: string;
+	label?: string;
+}
+
+const {
+	directions,
+	initial = directions.length - 1,
+	hint = "Hover or tap a trait to see it on the page.",
+	label = "Design directions",
+} = Astro.props;
+
+const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%; height: ${r.height}%`;
+---
+
+<div class="dv extend-right" data-dv>
+	<div class="dv-switch" role="group" aria-label={label}>
+		{
+			directions.map((d, i) => (
+				<button type="button" class="dv-option" data-dv-option={i} aria-pressed={i === initial ? "true" : "false"}>
+					<span class="dv-option-label">{d.label}</span>
+					<span class="dv-option-name">{d.name}</span>
+				</button>
+			))
+		}
+	</div>
+
+	<p class="sr-only" aria-live="polite" data-dv-live></p>
+
+	{
+		directions.map((d, i) => (
+			<div class="dv-panel" data-dv-panel={i} hidden={i !== initial}>
+				<div class="dv-frame">
+					<img src={d.src} alt={d.alt} width={d.width} height={d.height} loading={i === initial ? "eager" : "lazy"} />
+					{Object.entries(d.regions).map(([name, r]) => (
+						<span class="dv-region" data-dv-region={name} style={box(r)} aria-hidden="true">
+							{d.tags?.[name] && <span class="dv-tag">{d.tags[name]}</span>}
+						</span>
+					))}
+				</div>
+				<div class="dv-text">
+					<p class="dv-summary">{d.summary}</p>
+					<ul class="dv-traits">
+						{d.traits.map((t) => (
+							<li>
+								<button type="button" class="dv-trait" data-dv-trait={t.region} aria-pressed="false">
+									{t.good ? (
+										<svg class="dv-icon is-good" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+											<path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									) : (
+										<svg class="dv-icon is-bad" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+											<path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+										</svg>
+									)}
+									<span class="sr-only">{t.good ? "Worked:" : "Drawback:"}</span>
+									<span>{t.text}</span>
+								</button>
+							</li>
+						))}
+					</ul>
+					<p class="dv-hint">{hint}</p>
+				</div>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-dv]").forEach((root) => {
+		const options = [...root.querySelectorAll<HTMLButtonElement>("[data-dv-option]")];
+		const panels = [...root.querySelectorAll<HTMLElement>("[data-dv-panel]")];
+		const live = root.querySelector<HTMLElement>("[data-dv-live]")!;
+		let current = panels.findIndex((p) => !p.hidden);
+		let pinned: string | null = null;
+
+		const panel = () => panels[current];
+
+		// Show one region (or none) on the current panel.
+		function highlight(region: string | null) {
+			panel()
+				.querySelectorAll<HTMLElement>("[data-dv-region]")
+				.forEach((r) => r.classList.toggle("is-active", r.dataset.dvRegion === region));
+			panel().classList.toggle("is-highlighting", region !== null);
+		}
+
+		function setPinned(region: string | null) {
+			pinned = region;
+			panel()
+				.querySelectorAll<HTMLButtonElement>("[data-dv-trait]")
+				.forEach((t) => t.setAttribute("aria-pressed", String(region !== null && t.dataset.dvTrait === region)));
+			highlight(region);
+		}
+
+		function select(i: number) {
+			if (i === current) return;
+			setPinned(null);
+			panels[current].hidden = true;
+			current = i;
+			panels[current].hidden = false;
+			options.forEach((o, j) => o.setAttribute("aria-pressed", String(j === i)));
+			const name = options[i].querySelector(".dv-option-name")!.textContent;
+			const summary = panels[i].querySelector(".dv-summary")!.textContent;
+			live.textContent = `${name}. ${summary}`;
+		}
+
+		options.forEach((o, i) => {
+			o.addEventListener("click", () => select(i));
+			o.addEventListener("keydown", (e) => {
+				if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+				e.preventDefault();
+				const next = (i + (e.key === "ArrowRight" ? 1 : -1) + options.length) % options.length;
+				options[next].focus();
+				select(next);
+			});
+		});
+
+		panels.forEach((p) => {
+			p.querySelectorAll<HTMLButtonElement>("[data-dv-trait]").forEach((t) => {
+				const region = t.dataset.dvTrait!;
+				const preview = () => highlight(region);
+				const restore = () => highlight(pinned);
+				t.addEventListener("mouseenter", preview);
+				t.addEventListener("focus", preview);
+				t.addEventListener("mouseleave", restore);
+				t.addEventListener("blur", restore);
+				t.addEventListener("click", () => setPinned(pinned === region ? null : region));
+			});
+		});
+	});
+</script>
+
+<style>
+	.dv {
+		--dv-dark: #1f2a30;
+		--dv-light: #f3f2ee;
+		--dv-teal: #2f6f71;
+		--dv-rust: #a9472b;
+		--dv-focus: #3d7a7c;
+		--dv-highlight: #c9733a;
+		margin-block: var(--space-3) 0;
+	}
+
+	/* ---------- Switcher ---------- */
+	.dv-switch {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--space-1);
+	}
+
+	.dv-option {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 0.125rem;
+		min-height: 48px;
+		padding: 0.625rem var(--space-2);
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: #fff;
+		font: inherit;
+		text-align: left;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.dv-option:hover {
+		border-color: var(--color-ink-faint);
+	}
+
+	.dv-option[aria-pressed="true"] {
+		border-color: var(--dv-dark);
+		background: var(--dv-dark);
+		color: var(--dv-light);
+	}
+
+	.dv-option-label {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.dv-option[aria-pressed="true"] .dv-option-label {
+		color: #c4ccd0;
+	}
+
+	.dv-option-name {
+		font-size: var(--text-body);
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.dv-option:focus-visible,
+	.dv-trait:focus-visible {
+		outline: 2px solid var(--dv-focus);
+		outline-offset: 2px;
+	}
+
+	/* ---------- Wireframe + text ---------- */
+	.dv-panel {
+		display: grid;
+		grid-template-columns: 58fr 42fr;
+		gap: var(--space-4);
+		align-items: start;
+		margin-top: var(--space-3);
+	}
+
+	.dv-panel[hidden] {
+		display: none;
+	}
+
+	.dv-panel:not([hidden]) {
+		animation: dv-fade 180ms ease-out;
+	}
+
+	@keyframes dv-fade {
+		from {
+			opacity: 0;
+		}
+	}
+
+	.dv-frame {
+		position: relative;
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: #fff;
+	}
+
+	.dv-frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Regions are invisible until their trait is active. The active one gets an outline and a
+	   warm tint, and everything outside it dims. */
+	.dv-region {
+		position: absolute;
+		border-radius: 6px;
+		pointer-events: none;
+	}
+
+	.dv-region.is-active {
+		z-index: 1;
+		outline: 2px solid var(--dv-highlight);
+		background: rgb(251 243 236 / 0.35);
+		box-shadow: 0 0 0 100vmax rgb(31 42 48 / 0.22);
+	}
+
+	/* Pills that say where a part came from. */
+	.dv-tag {
+		position: absolute;
+		top: 0;
+		left: 0.375rem;
+		transform: translateY(-50%);
+		padding: 0.0625rem 0.5rem;
+		border-radius: 999px;
+		background: #e1eeee;
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1.5;
+		white-space: nowrap;
+		color: #1f5658;
+	}
+
+	.dv-summary {
+		margin: 0;
+		font-size: var(--text-body);
+		line-height: 1.55;
+		color: var(--color-ink);
+	}
+
+	.dv-traits {
+		display: grid;
+		gap: 0.25rem;
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(.case-copy) .dv-traits li {
+		padding: 0;
+	}
+
+	:global(.case-copy) .dv-traits li::before {
+		content: none;
+	}
+
+	.dv-trait {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		width: 100%;
+		min-height: 44px;
+		padding: 0.625rem 0.75rem;
+		border: 1px solid transparent;
+		border-radius: 8px;
+		background: transparent;
+		font: inherit;
+		line-height: 1.45;
+		text-align: left;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.dv-trait:hover,
+	.dv-trait[aria-pressed="true"] {
+		border-color: var(--color-line);
+		background: #fff;
+	}
+
+	.dv-trait[aria-pressed="true"] {
+		border-color: var(--dv-highlight);
+	}
+
+	.dv-icon {
+		flex-shrink: 0;
+		margin-top: 0.2rem;
+	}
+
+	.dv-icon.is-good {
+		color: var(--dv-teal);
+	}
+
+	.dv-icon.is-bad {
+		color: var(--dv-rust);
+	}
+
+	.dv-hint {
+		margin: var(--space-2) 0 0;
+		font-size: var(--text-sm);
+		color: var(--color-ink-faint);
+	}
+
+	@media (max-width: 48rem) {
+		.dv-panel {
+			grid-template-columns: 1fr;
+			gap: var(--space-3);
+		}
+	}
+
+	/* Phones: tighter type so each button stays two or three short lines. */
+	@media (max-width: 30rem) {
+		.dv-switch {
+			gap: 0.375rem;
+		}
+
+		.dv-option {
+			padding: 0.5rem 0.625rem;
+		}
+
+		.dv-option-label {
+			font-size: 0.75rem;
+			letter-spacing: 0.02em;
+			text-transform: none;
+		}
+
+		.dv-option-name {
+			font-size: var(--text-sm);
+			line-height: 1.25;
+		}
+
+		/* The wireframe is too small for pills here; the trait text already names the source. */
+		.dv-tag {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dv-panel:not([hidden]) {
+			animation: none;
+		}
+	}
+</style>

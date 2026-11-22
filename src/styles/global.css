@@ -420,3 +420,10 @@ html.js .reveal.is-visible {
 	width: var(--bleed-w);
 	margin-left: calc(50% - var(--bleed-w) / 2);
 }
+
+/* Wide visuals that keep the reading column's left edge and extend only to the right,
+   so they line up with the eyebrow and headline above them. On narrow screens this is
+   simply the column width. */
+.case-copy .extend-right {
+	width: min(62rem, calc(50vw + 50% - var(--space-3)));
+}

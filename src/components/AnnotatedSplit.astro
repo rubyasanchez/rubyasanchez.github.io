@@ -20,16 +20,18 @@ interface Props {
 	items: Item[];
 	cropTop?: number;
 	cropBottom?: number;
+	/** "center" breaks out evenly on both sides; "left" keeps the text column's left edge. */
+	align?: "center" | "left";
 }
 
-const { src, alt, width, height, items, cropTop = 0, cropBottom = 0 } = Astro.props;
+const { src, alt, width, height, items, cropTop = 0, cropBottom = 0, align = "center" } = Astro.props;
 
 // Pins are placed on the full source image; map them into the cropped frame.
 const visibleY = 100 - cropTop - cropBottom;
 const pinStyle = (item: Item) => `left: ${item.x}%; top: ${((item.y - cropTop) / visibleY) * 100}%`;
 ---
 
-<figure class="as bleed" data-as>
+<figure class:list={["as", align === "left" ? "extend-right" : "bleed"]} data-as>
 	<CroppedImage class="as-frame" src={src} alt={alt} width={width} height={height} cropTop={cropTop} cropBottom={cropBottom}>
 		{
 			items.map((item, i) => (
