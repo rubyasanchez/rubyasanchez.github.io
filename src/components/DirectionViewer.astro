@@ -39,7 +39,7 @@ const {
 const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%; height: ${r.height}%`;
 ---
 
-<div class="dv extend-right" data-dv>
+<div class="dv bleed" data-dv>
 	<div class="dv-switch" role="group" aria-label={label}>
 		{
 			directions.map((d, i) => (
@@ -165,6 +165,11 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 		--dv-focus: #3d7a7c;
 		--dv-highlight: #c9733a;
 		margin-block: var(--space-3) 0;
+	}
+
+	/* Centered on the page, a little wider than the text column. */
+	:global(.case-copy) .dv.bleed {
+		--bleed-w: min(62rem, 100vw - 2 * var(--space-3));
 	}
 
 	/* ---------- Switcher ---------- */
