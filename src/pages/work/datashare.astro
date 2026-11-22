@@ -131,16 +131,21 @@ const studySetup = [
 	{ label: "Setup", value: "Same tasks on both sites, order alternated" },
 ];
 
-// Headline results (deck slide 44: 3/10 → 8/10 on the demographics task; 7 of 10 preferred).
-const resultMetrics: Metric[] = [
-	{ value: "30% → 80%", label: "completed the demographics task" },
-	{ value: "7 of 10", label: "preferred the redesign" },
-];
-
-// New vs. returning. 75% = 3 of 4 (deck slide 44). 83% = 5 of 6 (Ruby's one-pager; not in the deck).
-const groupMetrics: (Metric & { group: string })[] = [
+// Results, overall then by group. Deck slide 44: 3/10 → 8/10 on the demographics task;
+// 75% = 3 of 4 new users. 83% = 5 of 6 returning users (Ruby's one-pager; not in the deck).
+const resultMetrics: (Metric & { group: string; lead?: boolean })[] = [
+	{
+		group: "All 10 participants",
+		value: "30% → 80%",
+		label: "found how many county residents are 65–74, original site → my redesign",
+		lead: true,
+	},
 	{ group: "4 new users", value: "75%", label: "went straight to search" },
-	{ group: "6 returning users", value: "83%", label: "preferred the redesign" },
+	{
+		group: "6 returning users",
+		value: "83%",
+		label: "preferred the redesign, but went looking for Data Spotlights",
+	},
 ];
 
 // Each finding traced through to what changed. Quotes are verbatim from the session
@@ -385,21 +390,10 @@ const findings: Finding[] = [
 			}
 		</dl>
 
-		<dl class="metrics">
+		<dl class="metrics results">
 			{
 				resultMetrics.map((m) => (
-					<div>
-						<dt>{m.value}</dt>
-						<dd>{m.label}</dd>
-					</div>
-				))
-			}
-		</dl>
-
-		<dl class="metrics">
-			{
-				groupMetrics.map((m) => (
-					<div>
+					<div class:list={{ "is-lead": m.lead }}>
 						<dt>{m.value}</dt>
 						<dd class="metric-group">{m.group}</dd>
 						<dd>{m.label}</dd>
@@ -1193,6 +1187,26 @@ const findings: Finding[] = [
 		position: absolute;
 		left: -0.5rem;
 		color: var(--ds-orange);
+	}
+
+	/* Section 03 results: the overall number spans the row, the two groups sit under it. */
+	.metrics.results {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.metrics.results .is-lead {
+		grid-column: 1 / -1;
+	}
+
+	.metrics.results .is-lead dt {
+		font-size: clamp(2.75rem, 1.8rem + 3.5vw, 4.5rem);
+		font-weight: 600;
+	}
+
+	@media (max-width: 40rem) {
+		.metrics.results {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	/* ---------- Finding → meaning → change ---------- */
