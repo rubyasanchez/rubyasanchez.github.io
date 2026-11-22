@@ -3,7 +3,6 @@ import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 import CaseSection from "../../components/CaseSection.astro";
 import ClipTabs from "../../components/ClipTabs.astro";
 import DirectionViewer, { type Direction } from "../../components/DirectionViewer.astro";
-import StepStrip from "../../components/StepStrip.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
 import RenameList, { type Row as RenameRow } from "../../components/RenameList.astro";
 
@@ -470,36 +469,6 @@ const renames: RenameRow[] = [
 					poster: video("search-poster.jpg"),
 					alt: "Screen recording of the live site: typing mental health into the homepage search, opening Adults with Likely Serious Psychological Distress from the results, and choosing County to see 19.3%",
 					caption: "On the live site: search “mental health” from the homepage, then open a result.",
-				},
-			]}
-		/>
-		<StepStrip
-			label="Finding a stat on the live site, step by step"
-			steps={[
-				{
-					title: "Search “mental health”",
-					src: video("search-poster.jpg"),
-					alt: "The homepage search box: Search with keywords like housing, mental health, or diabetes",
-					width: 1920,
-					height: 1200,
-					cropTop: 38,
-					cropBottom: 29,
-					cropLeft: 2.5,
-					cropRight: 27,
-				},
-				{
-					title: "Results",
-					src: img("deck/search-results.jpg"),
-					alt: "Search results for mental health: 55 indicators, with Adults with Likely Serious Psychological Distress highlighted one click from the search bar",
-					width: 2000,
-					height: 609,
-				},
-				{
-					title: "Data page",
-					src: img("deck/indicator-result.jpg"),
-					alt: "The indicator page for Adults with Likely Serious Psychological Distress: 19.3% for Santa Cruz County, 2022–2024, compared with California at 14.6% and the prior value of 18.1%",
-					width: 2000,
-					height: 708,
 				},
 			]}
 		/>
