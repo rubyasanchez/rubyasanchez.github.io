@@ -150,6 +150,8 @@ const resultMetrics: (Metric & { group: string; lead?: boolean })[] = [
 // Menus as they appear on the tested build and the launched site.
 const testedMenu = ["Data", null, "Local Priorities", "Resources", "About"];
 const launchedMenu = ["Data", "Data Spotlights", "Local Priorities", "Resources", "About"];
+// Homepage shortcut box on the launched site (the tested build had none).
+const launchedShortcuts = ["Recently Added Indicators", "Demographics Dashboard", "Frequently Asked Questions"];
 
 // Dashboard names before and after the plain-language pass.
 const renames: RenameRow[] = [
@@ -435,6 +437,26 @@ const renames: RenameRow[] = [
 						<dd>
 							<ul aria-label="Launched menu">
 								{launchedMenu.map((item) => <li class:list={{ "is-new": item === "Data Spotlights" }}>{item}</li>)}
+							</ul>
+						</dd>
+					</div>
+				</dl>
+				<p class="finding-change">
+					Returning users also relied on homepage shortcuts, so I brought back a shorter set, ordered
+					by search volume with the most-used first.
+				</p>
+				<dl class="menus">
+					<div class="menu-row">
+						<dt>Tested</dt>
+						<dd>
+							<p class="shortcuts-none">No shortcuts</p>
+						</dd>
+					</div>
+					<div class="menu-row is-launched">
+						<dt>Launched</dt>
+						<dd>
+							<ul class="shortcuts-box" aria-label="Launched homepage shortcuts">
+								{launchedShortcuts.map((item) => <li>{item}</li>)}
 							</ul>
 						</dd>
 					</div>
@@ -1122,6 +1144,38 @@ const renames: RenameRow[] = [
 	:global(.case-copy) .menu-row li.is-new {
 		border-radius: 6px;
 		background: var(--color-accent);
+		color: #fff;
+	}
+
+	/* Shortcut box: missing on the tested build, a short dark list on the launched site. */
+	:global(.case-copy) .shortcuts-none {
+		max-width: 18rem;
+		margin: 0;
+		padding: 0.75rem var(--space-2);
+		border: 2px dashed #a9541f;
+		border-radius: 10px;
+		font-size: var(--text-label);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #a9541f;
+	}
+
+	.menu-row ul.shortcuts-box {
+		max-width: 18rem;
+		display: grid;
+		justify-content: start;
+		gap: 0.375rem;
+		padding: 0.875rem var(--space-2);
+		background: #343a40;
+	}
+
+	:global(.case-copy) .menu-row .shortcuts-box li {
+		padding: 0;
+		font-size: var(--text-sm);
+		font-weight: 400;
+		letter-spacing: 0;
+		text-transform: none;
 		color: #fff;
 	}
 
