@@ -597,8 +597,17 @@ const findings: Finding[] = [
 		/>
 	</CaseSection>
 
-	<!-- 6 · What I learned -->
-	<CaseSection eyebrow="06 · What I learned" title="Design from evidence, not assumptions.">
+	<!-- 6 · Impact -->
+	{/* TODO(Ruby): confirm or rewrite this working headline. */}
+	<CaseSection eyebrow="06 · Impact" title="Who it's easier for now.">
+		{/* TODO(Ruby): 2–3 sentences on who relies on DataShare and what's easier for them now. */}
+		<p class="todo-copy">
+			TODO: 2–3 sentences on who relies on DataShare and what's easier for them now.
+		</p>
+	</CaseSection>
+
+	<!-- 7 · What I learned -->
+	<CaseSection eyebrow="07 · What I learned" title="Design from evidence, not assumptions.">
 		<p>
 			This project challenged my initial understanding of simplicity. I assumed that removing
 			content would make the experience easier to navigate, but usability testing revealed that
@@ -1186,6 +1195,14 @@ const findings: Finding[] = [
 		margin: 0 0 var(--space-1);
 		font-size: var(--text-label);
 		color: var(--color-ink-faint);
+	}
+
+	/* Placeholder copy still waiting on real words. */
+	.todo-copy {
+		padding: var(--space-2);
+		border: 2px dashed var(--color-line);
+		border-radius: 6px;
+		font-style: italic;
 	}
 
 	/* A placeholder quote still waiting on real words. */
