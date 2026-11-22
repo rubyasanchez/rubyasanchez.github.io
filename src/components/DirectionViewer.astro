@@ -19,6 +19,8 @@ export type Direction = {
 	regions: Record<string, Region>;
 	/** Small pills shown on regions for this direction, keyed by region name. */
 	tags?: Record<string, string>;
+	/** The direction that was carried forward; its button is orange. */
+	chosen?: boolean;
 };
 
 interface Props {
@@ -43,7 +45,12 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 	<div class="dv-switch" role="group" aria-label={label}>
 		{
 			directions.map((d, i) => (
-				<button type="button" class="dv-option" data-dv-option={i} aria-pressed={i === initial ? "true" : "false"}>
+				<button
+					type="button"
+					class:list={["dv-option", { "is-chosen": d.chosen }]}
+					data-dv-option={i}
+					aria-pressed={i === initial ? "true" : "false"}
+				>
 					<span class="dv-option-label">{d.label}</span>
 					<span class="dv-option-name">{d.name}</span>
 				</button>
@@ -164,6 +171,8 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 		--dv-rust: #a9472b;
 		--dv-focus: #3d7a7c;
 		--dv-highlight: #c9733a;
+		/* Darker than the highlight so white text on it passes WCAG AA. */
+		--dv-chosen: #b0561c;
 		margin-block: var(--space-3) 0;
 	}
 
@@ -222,6 +231,24 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 		font-size: var(--text-body);
 		font-weight: 600;
 		line-height: 1.3;
+	}
+
+	/* The chosen direction is orange whether or not it's selected. */
+	.dv-option.is-chosen {
+		border-color: var(--dv-chosen);
+	}
+
+	.dv-option.is-chosen .dv-option-label {
+		color: var(--dv-chosen);
+	}
+
+	.dv-option.is-chosen[aria-pressed="true"] {
+		background: var(--dv-chosen);
+		color: #fff;
+	}
+
+	.dv-option.is-chosen[aria-pressed="true"] .dv-option-label {
+		color: #fff;
 	}
 
 	.dv-option:focus-visible,
