@@ -497,14 +497,32 @@ const renames: RenameRow[] = [
 	</CaseSection>
 
 	<!-- 7 · Impact -->
-	<CaseSection
-		eyebrow="07 · Impact"
-		title="Task completion rose from 30% to 80%, with 7 in 10 preferring the redesign."
-	>
-		{/* TODO(Ruby): 2–3 sentences on who relies on DataShare and what's easier for them now. */}
-		<p class="todo-copy">
-			TODO: 2–3 sentences on who relies on DataShare and what's easier for them now.
-		</p>
+	<CaseSection eyebrow="07 · Impact" title="Better access to data means better-informed decisions.">
+		<ul class="impact">
+			<li>
+				<strong>Improved findability</strong>
+				<p>
+					The redesign made it easier for users to locate the data they needed, increasing task
+					completion from 30% to 80% during usability testing.
+				</p>
+			</li>
+			<li>
+				<strong>Supporting community decisions</strong>
+				<p>
+					From grant applications to public health reports, local organizations rely on DataShare to
+					understand their communities. Improving access to frequently used resources, like the
+					Demographics Dashboard, helps make that information easier to put to use.
+				</p>
+			</li>
+			<li>
+				<strong>Designing for more inclusive access</strong>
+				<p>
+					Usability testing revealed accessibility barriers, including small text and
+					difficult-to-distinguish colors. These findings informed recommendations for more readable
+					typography and accessible color options.
+				</p>
+			</li>
+		</ul>
 	</CaseSection>
 
 	<!-- 8 · Reflection -->
@@ -1033,12 +1051,31 @@ const renames: RenameRow[] = [
 		color: var(--color-ink-faint);
 	}
 
-	/* Placeholder copy still waiting on real words. */
-	.todo-copy {
-		padding: var(--space-2);
-		border: 2px dashed var(--color-line);
-		border-radius: 6px;
-		font-style: italic;
+	/* Impact: one outcome per row, title over a short paragraph, thin rules between. */
+	.impact {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(.case-copy) .impact li {
+		padding: var(--space-2) 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	:global(.case-copy) .impact li:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	:global(.case-copy) .impact li::before {
+		content: none;
+	}
+
+	:global(.case-copy) .impact p {
+		margin-top: 0.25rem;
 	}
 
 	/* Section 03 results: the overall number spans the row, the two groups sit under it. */
