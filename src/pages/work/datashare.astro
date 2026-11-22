@@ -414,7 +414,7 @@ const renames: RenameRow[] = [
 		<div class="findings">
 			<article class="finding">
 				<p class="finding-kicker">Keep the shortcuts</p>
-				<blockquote class="finding-quote">
+				<blockquote class="quote finding-quote">
 					<p>“One thing that maybe threw me off… is not having the data spotlight.”</p>
 					<cite>P1, returning user</cite>
 				</blockquote>
@@ -446,7 +446,7 @@ const renames: RenameRow[] = [
 
 			<article class="finding">
 				<p class="finding-kicker">Speak their language</p>
-				<blockquote class="finding-quote">
+				<blockquote class="quote finding-quote">
 					<p>“I don't know what an indicator is.”</p>
 					<cite>P4</cite>
 				</blockquote>
@@ -1097,56 +1097,39 @@ const renames: RenameRow[] = [
 	/* ---------- Section 05 findings: quote → what changed → proof ---------- */
 	.findings {
 		display: grid;
-		margin-top: var(--space-5);
+		gap: var(--space-4);
+		margin-top: var(--space-4);
 	}
 
-	.finding + .finding {
-		margin-top: var(--space-5);
-		padding-top: var(--space-5);
-		border-top: 1px solid var(--color-line);
-	}
-
+	/* Same rhythm as Study setup: a small label over a thin rule, then tight content. */
 	.finding-kicker {
+		padding-bottom: var(--space-1);
+		border-bottom: 1px solid var(--color-line);
 		font-size: var(--text-label);
 		font-weight: 600;
-		letter-spacing: 0.08em;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: #a9541f;
-	}
-
-	.finding-quote {
-		margin: var(--space-1) 0 0;
-		padding: 0;
-		border: 0;
-		font-style: normal;
-	}
-
-	:global(.case-copy) .finding-quote p {
-		margin: 0;
-		font-size: var(--text-lg);
-		font-style: italic;
-		font-weight: 400;
-		line-height: 1.3;
-		color: var(--color-ink);
-	}
-
-	.finding-quote cite {
-		display: block;
-		margin-top: var(--space-1);
-		font-size: var(--text-sm);
-		font-style: normal;
 		color: var(--color-ink-faint);
 	}
 
+	/* Uses the P10 quote style (.quote); only the spacing is tighter here. */
+	.quote.finding-quote {
+		margin: var(--space-2) 0 0;
+	}
+
 	:global(.case-copy) .finding-change {
-		margin-top: var(--space-3);
+		margin-top: var(--space-2);
+	}
+
+	.finding :global(.rn) {
+		margin-top: var(--space-2);
 	}
 
 	/* Tested vs. launched menus: one row each, the restored item filled in. */
 	.menus {
 		display: grid;
-		gap: var(--space-2);
-		margin: var(--space-3) 0 0;
+		gap: var(--space-1);
+		margin: var(--space-2) 0 0;
 	}
 
 	.menu-row {
