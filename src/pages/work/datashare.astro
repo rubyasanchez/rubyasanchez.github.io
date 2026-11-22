@@ -992,6 +992,12 @@ const findings: Finding[] = [
 		font-size: var(--text-xl);
 	}
 
+	/* Section headings in semibold serif so each section's headline stands out on a skim. */
+	:global(.case-section > h2),
+	:global(.case-copy h3) {
+		font-weight: 600;
+	}
+
 	:global(.case-copy) li::before {
 		content: none;
 	}
