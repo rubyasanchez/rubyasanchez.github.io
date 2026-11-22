@@ -1,0 +1,192 @@
+---
+// Before → after names, one row per item: the old label on the left, the new label and a
+// one-line description on the right. Stacks to before-above-after on phones.
+
+export type Icon = "school" | "health" | "people" | "person";
+
+export type Row = {
+	icon: Icon;
+	before: string;
+	after: string;
+	note?: string;
+};
+
+interface Props {
+	rows: Row[];
+	label?: string;
+}
+
+const { rows, label = "Names before and after" } = Astro.props;
+
+// Simple 24 × 24 line icons, drawn for this page.
+const paths: Record<Icon, string> = {
+	school: "M2.5 9.5 12 5l9.5 4.5L12 14 2.5 9.5Z M6.5 11.5v4c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4 M21.5 9.5v5",
+	health: "M12 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z M5 20.5v-2.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2.5Z M12 15v4 M10 17h4",
+	people: "M8 4.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z M16.5 4.5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z M2.5 19.5v-1.5a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v1.5 M13.5 14h1.5a4 4 0 0 1 4 4v1.5",
+	person: "M12 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z M12 8v5 M9 12.5l3 3 3-3 M10 21l2-5.5 2 5.5",
+};
+---
+
+<div class="rn bleed">
+	<div class="rn-head" aria-hidden="true">
+		<span>Before</span>
+		<span></span>
+		<span class="is-after">After</span>
+	</div>
+	<ul class="rn-list" aria-label={label}>
+	{
+		rows.map((row) => (
+			<li class="rn-row">
+				<div class="rn-card is-before">
+					<svg class="rn-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+						<path d={paths[row.icon]} />
+					</svg>
+					<span class="rn-old">{row.before}</span>
+				</div>
+				<span class="rn-arrow" aria-hidden="true">
+					<svg viewBox="0 0 40 12" width="40" height="12"><path d="M1 6h36M32 1.5 37.5 6 32 10.5" /></svg>
+				</span>
+				<span class="sr-only">, renamed to</span>
+				<div class="rn-card is-after">
+					<svg class="rn-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+						<path d={paths[row.icon]} />
+					</svg>
+					<span>
+						<span class="rn-new">{row.after}</span>
+						{row.note && <span class="rn-note">{row.note}</span>}
+					</span>
+				</div>
+			</li>
+		))
+	}
+	</ul>
+</div>
+
+<style>
+	.rn {
+		--rn-orange: #a9541f;
+		display: grid;
+		gap: var(--space-1);
+		margin-top: var(--space-3);
+	}
+
+	:global(.case-copy) .rn.bleed {
+		--bleed-w: min(58rem, 100vw - 2 * var(--space-3));
+	}
+
+	.rn-list {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(.case-copy) .rn-row {
+		padding: 0;
+	}
+
+	:global(.case-copy) .rn-row::before {
+		content: none;
+	}
+
+	.rn-head,
+	.rn-row {
+		display: grid;
+		grid-template-columns: 2fr 4rem 3fr;
+		align-items: stretch;
+	}
+
+	.rn-head span {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.rn-head .is-after {
+		color: var(--rn-orange);
+	}
+
+	.rn-card {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-2);
+		border: 1px solid var(--color-line);
+		border-radius: 8px;
+		background: #fff;
+	}
+
+	.rn-card.is-before {
+		background: var(--color-bg-raised);
+	}
+
+	.rn-icon {
+		flex-shrink: 0;
+		fill: none;
+		stroke: var(--color-accent);
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.rn-old {
+		color: var(--color-ink-soft);
+		line-height: 1.35;
+	}
+
+	.rn-new {
+		display: block;
+		font-size: var(--text-lg);
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--color-ink);
+	}
+
+	.rn-note {
+		display: block;
+		margin-top: 0.125rem;
+		font-size: var(--text-sm);
+		line-height: 1.4;
+		color: var(--color-ink-soft);
+	}
+
+	.rn-arrow {
+		display: grid;
+		place-items: center;
+	}
+
+	.rn-arrow path {
+		fill: none;
+		stroke: var(--ds-orange, var(--color-accent));
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* Phones: before above after, arrow pointing down. */
+	@media (max-width: 40rem) {
+		.rn-head {
+			display: none;
+		}
+
+		.rn-list {
+			gap: var(--space-3);
+		}
+
+		.rn-row {
+			grid-template-columns: 1fr;
+		}
+
+		.rn-arrow {
+			padding: 0.25rem 0;
+		}
+
+		.rn-arrow svg {
+			rotate: 90deg;
+			width: 24px;
+		}
+	}
+</style>

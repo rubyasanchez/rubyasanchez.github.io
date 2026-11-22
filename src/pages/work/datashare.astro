@@ -6,6 +6,7 @@ import DirectionViewer, { type Direction } from "../../components/DirectionViewe
 import CalloutShot from "../../components/CalloutShot.astro";
 import StepStrip from "../../components/StepStrip.astro";
 import AnnotatedSplit from "../../components/AnnotatedSplit.astro";
+import RenameList, { type Row as RenameRow } from "../../components/RenameList.astro";
 
 const img = (name: string) => `/images/case-studies/datashare/${name}`;
 const video = (name: string) => img(`video/${name}`);
@@ -148,60 +149,36 @@ const resultMetrics: (Metric & { group: string; lead?: boolean })[] = [
 	},
 ];
 
-// Each finding traced through to what changed. Quotes are verbatim from the session
-// transcripts (ellipses mark cuts); images are crops of Ruby's deck.
-type Finding = {
-	title: string;
-	quotes: { text: string; who: string }[];
-	meant: string;
-	changed: string;
-	image?: { id: string; src: string; alt: string; width: number; height: number };
-	/** Jargon → plain English, shown as a small before/after table. */
-	voice?: { before: string; after: string }[];
-};
+// Section 05 findings. Quotes are verbatim from the session transcripts (ellipses mark cuts).
+// Menus as they appear on the tested build and the launched site.
+const testedMenu = ["Data", null, "Local Priorities", "Resources", "About"];
+const launchedMenu = ["Data", "Data Spotlights", "Local Priorities", "Resources", "About"];
 
-const findings: Finding[] = [
+// Dashboard names before and after the plain-language pass.
+const renames: RenameRow[] = [
 	{
-		title: "Returning users went looking for Data Spotlights",
-		quotes: [
-			{
-				text: "One thing that maybe threw me off… is not having the data spotlight.",
-				who: "P1, returning user",
-			},
-		],
-		meant:
-			"What looked like clutter to me was a shortcut for the people who use the site most.",
-		changed:
-			"Data Spotlights went back in the main menu, with the shortcut links ordered by search, most-used first.",
-		image: {
-			id: "spotlights",
-			src: img("deck/spotlights-restored.jpg"),
-			alt: "Two menu bars. First iteration: Data, an empty dashed slot marked with a question mark, Local Priorities, Resources, About. Final site: the slot is filled by Data Spotlights.",
-			width: 2000,
-			height: 487,
-		},
+		icon: "school",
+		before: "CA Department of Education (2022 updates)",
+		after: "K–12 Student Progress: English and Math",
+		note: "Student proficiency and growth across grade levels.",
 	},
 	{
-		title: "Jargon made people guess",
-		quotes: [
-			{ text: "I don't know what an indicator is.", who: "P4" },
-		],
-		meant: "Labels made sense to the organization, not to visitors.",
-		changed:
-			"A brand voice guide and a checklist for every page: plain labels, menus that match page titles, 12pt minimum text.",
-		// TODO(Ruby): fill in the plain-English replacements, and add or remove rows.
-		voice: [
-			{ before: "Indicator", after: "TODO" },
-			{ before: "TODO", after: "TODO" },
-			{ before: "TODO", after: "TODO" },
-		],
-		image: {
-			id: "voice",
-			src: img("deck/brand-voice.jpg"),
-			alt: "DataShare brand voice guidelines. Core principle: data is only powerful when people understand it. Four voice attributes: encouraging, clear, collaborative, transparent. A do example in plain language and a don't example in jargon.",
-			width: 2000,
-			height: 812,
-		},
+		icon: "health",
+		before: "Cancer Data Updates 2023 Spring",
+		after: "Cancer and Prevention",
+		note: "Cancer rates, outcomes, and progress toward prevention.",
+	},
+	{
+		icon: "people",
+		before: "SOGI 2023",
+		after: "LGBTQ+ Community Health and Wellness",
+		note: "Access to care and wellness by sexual orientation and gender identity.",
+	},
+	{
+		icon: "person",
+		before: "Women's Wellbeing",
+		after: "Women's Health and Economic Well-Being",
+		note: "Economic security, housing stability, and opportunity.",
 	},
 ];
 ---
@@ -434,87 +411,46 @@ const findings: Finding[] = [
 			<span class="statement-arrow" aria-hidden="true">&darr;</span>
 			How can I make complexity easier to understand?
 		</p>
-		<ol class="trace">
-			{
-				findings.map((f, i) => (
-					<li>
-						<h3 class="trace-title">
-							<span class="trace-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-							{f.title}
-						</h3>
-						<dl class="trace-steps">
-							<div>
-								<dt>What I saw</dt>
-								<dd>
-									{f.quotes.map((q) => (
-										<p class="trace-quote">
-											“{q.text}” <span class="trace-who">{q.who}</span>
-										</p>
-									))}
-								</dd>
-							</div>
-							<div>
-								<dt>What it meant</dt>
-								<dd>{f.meant}</dd>
-							</div>
-							<div class="is-change">
-								<dt>What I changed</dt>
-								<dd>
-									{f.changed}
-								</dd>
-							</div>
-						</dl>
-						{f.voice && (
-							<table class="voice">
-								<caption>Jargon → plain English</caption>
-								<thead>
-									<tr>
-										<th scope="col">Before</th>
-										<th scope="col">After</th>
-									</tr>
-								</thead>
-								<tbody>
-									{f.voice.map((row) => (
-										<tr>
-											<td>{row.before}</td>
-											<td>{row.after}</td>
-										</tr>
-									))}
-								</tbody>
-							</table>
-						)}
-						{f.image && (
-							<button
-								type="button"
-								class="trace-shot"
-								data-open={`shot-${f.image.id}`}
-								aria-label={`View larger: ${f.image.alt}`}
-							>
-								<img src={f.image.src} alt={f.image.alt} width={f.image.width} height={f.image.height} loading="lazy" />
-							</button>
-						)}
-					</li>
-				))
-			}
-		</ol>
-		{
-			findings.map(
-				(f) =>
-					f.image && (
-						<dialog class="full-page is-fit" id={`shot-${f.image.id}`} aria-label={f.title}>
-							<div class="full-page-bar">
-								<span class="full-page-hint">{f.title}</span>
-								<button type="button" class="full-page-close" aria-label="Close">
-									<svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-								</button>
-							</div>
-							<div class="full-page-scroll">
-								<img src={f.image.src} alt={f.image.alt} width={f.image.width} height={f.image.height} loading="lazy" />
-							</div>
-						</dialog>
-					),
-			)
-		}
+		<div class="findings">
+			<article class="finding">
+				<p class="finding-kicker">Keep the shortcuts</p>
+				<blockquote class="finding-quote">
+					<p>“One thing that maybe threw me off… is not having the data spotlight.”</p>
+					<cite>P1, returning user</cite>
+				</blockquote>
+				<p class="finding-change">So Data Spotlights went back in the main menu.</p>
+				<dl class="menus">
+					<div class="menu-row">
+						<dt>Tested</dt>
+						<dd>
+							<ul aria-label="Tested menu">
+								{testedMenu.map((item) =>
+									item ? <li>{item}</li> : <li class="is-missing"><span aria-hidden="true">?</span><span class="sr-only">(no Data Spotlights)</span></li>,
+								)}
+							</ul>
+						</dd>
+					</div>
+					<div class="menu-row is-launched">
+						<dt>Launched</dt>
+						<dd>
+							<ul aria-label="Launched menu">
+								{launchedMenu.map((item) => <li class:list={{ "is-new": item === "Data Spotlights" }}>{item}</li>)}
+							</ul>
+						</dd>
+					</div>
+				</dl>
+			</article>
+
+			<article class="finding">
+				<p class="finding-kicker">Speak their language</p>
+				<blockquote class="finding-quote">
+					<p>“I don't know what an indicator is.”</p>
+					<cite>P4</cite>
+				</blockquote>
+				<p class="finding-change">So every page now follows a plain-language checklist.</p>
+				<RenameList rows={renames} label="Dashboard names before and after" />
+			</article>
+		</div>
 	</CaseSection>
 
 	<!-- 6 · Iteration -->
@@ -1088,8 +1024,7 @@ const findings: Finding[] = [
 	}
 
 	/* ---------- Usability testing ---------- */
-	.metric-group,
-	.trace-steps dt {
+	.metric-group {
 		font-size: var(--text-label);
 		font-weight: 700;
 		letter-spacing: 0.06em;
@@ -1141,58 +1076,6 @@ const findings: Finding[] = [
 		font-style: italic;
 	}
 
-	/* ---------- Brand voice: before → after ---------- */
-	.voice {
-		width: 100%;
-		margin-top: var(--space-3);
-		border-collapse: collapse;
-		font-size: var(--text-body);
-	}
-
-	.voice caption {
-		margin-bottom: var(--space-1);
-		text-align: left;
-		font-size: var(--text-label);
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-ink-faint);
-	}
-
-	.voice th,
-	.voice td {
-		width: 50%;
-		padding: 0.625rem var(--space-2);
-		border-bottom: 1px solid var(--color-line);
-		text-align: left;
-	}
-
-	.voice th {
-		font-size: var(--text-sm);
-		font-weight: 600;
-		color: var(--color-ink-faint);
-		background: var(--color-bg-raised);
-	}
-
-	.voice td:first-child {
-		color: var(--color-ink-faint);
-		text-decoration: line-through;
-		text-decoration-color: rgb(95 106 114 / 0.5);
-	}
-
-	.voice td:last-child {
-		position: relative;
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-
-	.voice td:last-child::before {
-		content: "→";
-		position: absolute;
-		left: -0.5rem;
-		color: var(--ds-orange);
-	}
-
 	/* Section 03 results: the overall number spans the row, the two groups sit under it. */
 	.metrics.results {
 		grid-template-columns: 1fr 1fr;
@@ -1213,147 +1096,138 @@ const findings: Finding[] = [
 		}
 	}
 
-	/* ---------- Finding → meaning → change ---------- */
-	.trace {
+	/* ---------- Section 05 findings: quote → what changed → proof ---------- */
+	.findings {
 		display: grid;
-		gap: var(--space-5);
-		margin: var(--space-5) 0 0;
-		padding: 0;
-		list-style: none;
-		counter-reset: none;
+		margin-top: var(--space-5);
 	}
 
-	:global(.case-copy) .trace > li {
+	.finding + .finding {
+		margin-top: var(--space-5);
+		padding-top: var(--space-5);
+		border-top: 1px solid var(--color-line);
+	}
+
+	.finding-kicker {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #a9541f;
+	}
+
+	.finding-quote {
+		margin: var(--space-1) 0 0;
 		padding: 0;
 		border: 0;
-	}
-
-	.trace-title {
-		display: flex;
-		align-items: baseline;
-		gap: var(--space-2);
-		margin: 0 0 var(--space-2);
-		font-size: var(--text-xl);
-		line-height: 1.25;
-	}
-
-	.trace-num {
-		font-family: var(--font-sans);
-		font-size: var(--text-lg);
-		font-weight: 700;
-		color: var(--ds-orange);
-	}
-
-	/* Three steps read left to right, joined by arrows; on phones they stack top to bottom. */
-	.trace-steps {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--space-3);
-		margin: 0;
-	}
-
-	.trace-steps > div {
-		position: relative;
-		padding-top: var(--space-2);
-		border-top: 2px solid var(--color-line);
-	}
-
-	.trace-steps > div + div::before {
-		content: "→";
-		position: absolute;
-		top: -0.85rem;
-		left: calc(-1 * var(--space-3) / 2 - 0.5rem);
-		width: 1rem;
-		text-align: center;
-		font-weight: 700;
-		color: var(--ds-orange);
-		background: var(--color-bg);
-	}
-
-	.trace-steps > .is-change {
-		border-top-color: var(--color-accent);
-	}
-
-	.trace-steps .is-change dt {
-		color: var(--color-accent);
-	}
-
-	.trace-steps dd {
-		margin: var(--space-1) 0 0;
-		line-height: 1.5;
-	}
-
-	.trace-quote {
-		margin: 0;
-		font-style: italic;
-	}
-
-	.trace-quote + .trace-quote {
-		margin-top: var(--space-1);
-	}
-
-	.trace-who {
-		display: block;
-		margin-top: 0.25rem;
-		font-size: var(--text-sm);
 		font-style: normal;
-		font-weight: 600;
+	}
+
+	:global(.case-copy) .finding-quote p {
+		margin: 0;
+		font-size: var(--text-xl);
+		font-style: italic;
+		font-weight: 500;
+		line-height: 1.3;
+		color: var(--color-ink);
+	}
+
+	.finding-quote cite {
+		display: block;
+		margin-top: var(--space-1);
+		font-size: var(--text-body);
+		font-style: normal;
 		color: var(--color-ink-faint);
 	}
 
-	.trace-shot {
-		display: block;
-		width: 100%;
+	:global(.case-copy) .finding-change {
 		margin-top: var(--space-3);
-		padding: 0;
-		border: 1px solid var(--color-line);
-		border-radius: 8px;
-		overflow: hidden;
-		background: none;
-		cursor: zoom-in;
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--color-ink);
 	}
 
-	.trace-shot img {
-		display: block;
-		width: 100%;
-		height: auto;
-		transition: transform 0.5s var(--ease-fluid);
+	/* Tested vs. launched menus: one row each, the restored item filled in. */
+	.menus {
+		display: grid;
+		gap: var(--space-2);
+		margin: var(--space-3) 0 0;
 	}
 
-	.trace-shot:hover img {
-		transform: scale(1.02);
+	.menu-row {
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+		align-items: center;
+		gap: var(--space-2);
 	}
 
-	.trace-shot:focus-visible {
-		outline: 3px solid var(--color-accent);
-		outline-offset: 3px;
+	.menu-row dt {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
 	}
 
-	/* Landscape deck images open at their natural height, not the tall full-page frame. */
-	.full-page.is-fit {
-		height: fit-content;
-		max-height: 92vh;
+	.menu-row.is-launched dt {
+		color: var(--color-accent);
+	}
+
+	.menu-row dd {
+		margin: 0;
+	}
+
+	.menu-row ul {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-1) 0.25rem;
+		margin: 0;
+		padding: 0.75rem var(--space-2);
+		border-radius: 10px;
+		background: #fff;
+		list-style: none;
+	}
+
+	:global(.case-copy) .menu-row li {
+		padding: 0.375rem 0.5rem;
+		font-size: var(--text-label);
+		font-weight: 600;
+		letter-spacing: 0.05em;
+		white-space: nowrap;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	:global(.case-copy) .menu-row li::before {
+		content: none;
+	}
+
+	:global(.case-copy) .menu-row li.is-missing {
+		min-width: 4.5rem;
+		border: 2px dashed #a9541f;
+		border-radius: 6px;
+		text-align: center;
+		color: #a9541f;
+	}
+
+	:global(.case-copy) .menu-row li.is-new {
+		border-radius: 6px;
+		background: var(--color-accent);
+		color: #fff;
 	}
 
 	@media (max-width: 40rem) {
-		.trace-steps {
+		.menu-row {
 			grid-template-columns: 1fr;
+			gap: var(--space-1);
 		}
 
-		.trace-steps {
-			gap: var(--space-3);
-		}
-
-		.trace-steps > div + div::before {
-			content: "↓";
-			top: -1.6rem;
-			left: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.trace-shot img {
-			transition: none;
+		.menu-row ul {
+			justify-content: flex-start;
+			padding: 0.75rem var(--space-2);
 		}
 	}
 
