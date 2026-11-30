@@ -60,12 +60,13 @@ const facts = [
 // (top, left, width, height); nudge them here if a highlight doesn't sit right.
 const directions: Direction[] = [
 	{
-		label: "Direction 1",
+		label: "Explored",
 		name: "Keep it familiar",
+		note: "Too crowded for new users",
 		summary:
 			"A cleaned-up version of the original. Returning users would recognize it, but search still sat mid-page.",
 		src: wire("path-a"),
-		alt: "Direction 1 wireframe: a four-item menu (Find Data, Local Priorities, Resources, About Us), a mission quote with a Spanish-language link, an intro box with an Explore search field partway down the page, and a 2024 Community Health Assessment banner at the bottom.",
+		alt: "Keep it familiar wireframe: a four-item menu (Find Data, Local Priorities, Resources, About Us), a mission quote with a Spanish-language link, an intro box with an Explore search field partway down the page, and a 2024 Community Health Assessment banner at the bottom.",
 		width: 1500,
 		height: 1000,
 		traits: [
@@ -80,12 +81,13 @@ const directions: Direction[] = [
 		},
 	},
 	{
-		label: "Direction 2",
+		label: "Explored",
 		name: "Lead with search",
+		note: "Regulars lose their shortcuts",
 		summary:
 			"A search-first page for new visitors, with live data up top. To make room, Local Priorities came out of the menu.",
 		src: wire("path-b"),
-		alt: "Direction 2 wireframe: a three-item menu (Find Data, Resources, About Us), the question What data are you looking for above a large search box and three shortcut buttons, and a Data Spotlight with a percentage and a map.",
+		alt: "Lead with search wireframe: a three-item menu (Find Data, Resources, About Us), the question What data are you looking for above a large search box and three shortcut buttons, and a Data Spotlight with a percentage and a map.",
 		width: 1500,
 		height: 1000,
 		traits: [
@@ -100,18 +102,19 @@ const directions: Direction[] = [
 		},
 	},
 	{
-		label: "Direction 3 · built",
+		label: "Built",
 		name: "Combine both",
+		note: "Familiar menus + search",
 		summary:
-			"The fuller menu from Direction 1 with the search and live data from Direction 2. This is the version I tested.",
+			"The fuller menu from Keep it familiar, with the search and live data from Lead with search. This is the version I built and tested.",
 		src: wire("path-c"),
-		alt: "Direction 3 wireframe: a four-item menu (Data, Local Priorities, Resources, About), an Explore Santa Cruz County Data box with a full-width search bar near the top, and a Data Spotlight with a percentage, comparison icons, and a map.",
+		alt: "Combine both wireframe: a four-item menu (Data, Local Priorities, Resources, About), an Explore Santa Cruz County Data box with a full-width search bar near the top, and a Data Spotlight with a percentage, comparison icons, and a map.",
 		width: 1500,
 		height: 1000,
 		traits: [
-			{ text: "Fuller menu, from Direction 1", good: true, region: "menu" },
-			{ text: "Search up top, from Direction 2", good: true, region: "search" },
-			{ text: "Live data up top, from Direction 2", good: true, region: "data" },
+			{ text: "Fuller menu, from Keep it familiar", good: true, region: "menu" },
+			{ text: "Search up top, from Lead with search", good: true, region: "search" },
+			{ text: "Live data up top, from Lead with search", good: true, region: "data" },
 		],
 		regions: {
 			menu: { top: 13.2, left: 0.5, width: 99, height: 6.8 },
@@ -130,8 +133,8 @@ const studySetup = [
 	{ label: "Setup", value: "Same tasks on both sites, order alternated" },
 ];
 
-// Results, overall then by group. Deck slide 44: 3/10 → 8/10 on the demographics task;
-// 75% = 3 of 4 new users. 83% = 5 of 6 returning users (Ruby's one-pager; not in the deck).
+// Results, overall then by group. Percentages stay as the callouts; each group label names
+// the denominator so small groups read clearly (75% = 3 of 4 new, 83% = 5 of 6 returning).
 const resultMetrics: (Metric & { group: string; lead?: boolean })[] = [
 	{
 		group: "All 10 participants",
@@ -139,17 +142,24 @@ const resultMetrics: (Metric & { group: string; lead?: boolean })[] = [
 		label: "task completion, original site vs. redesign",
 		lead: true,
 	},
-	{ group: "4 new users", value: "75%", label: "went straight to search" },
+	{ group: "3 of 4 new users", value: "75%", label: "went straight to search" },
 	{
-		group: "6 returning users",
+		group: "5 of 6 returning users",
 		value: "83%",
 		label: "preferred the redesign",
 	},
 ];
 
+// Impact callouts: dark cards so the section pulls the eye in after a long, light page.
+const impactMetrics: Metric[] = [
+	{ value: "30% → 80%", label: "task completion in testing" },
+	{ value: "475+", label: "indicators, findable from one search bar" },
+	{ value: "Live", label: "launched on", link: { text: "datasharescc.org", href: "https://datasharescc.org" } },
+];
+
 // Section 05 findings. Quotes are verbatim from the session transcripts (ellipses mark cuts).
 // Menus as they appear on the tested build and the launched site.
-const testedMenu = ["Data", null, "Local Priorities", "Resources", "About"];
+const testedMenu: (string | null)[] = ["Data", "Local Priorities", "Resources", "About"];
 const launchedMenu = ["Data", "Data Spotlights", "Local Priorities", "Resources", "About"];
 
 // Dashboard names before and after the plain-language pass.
@@ -325,11 +335,11 @@ const renames: RenameRow[] = [
 	<!-- 3 · Design direction -->
 	<CaseSection
 		eyebrow="03 · Design direction"
-		title="I brought search to the forefront to make finding data more intuitive."
+		title="One direction worked for regulars. One worked for new users. I needed both."
 	>
-		<DirectionViewer directions={directions} />
+		<DirectionViewer directions={directions} merge hint="Tap an option above to see its wireframe, or a trait to see it on the page." />
 
-		<p class="group-label bleed is-spaced">The version I tested</p>
+		<p class="group-label bleed is-spaced">The version I built</p>
 		<AnnotatedSplit
 			src={img("first-build-stitched.jpg")}
 			alt="The full first build on Conduent's staging site: four menus (Data, Local Priorities, Resources, About), a full-width search bar under Explore Santa Cruz County Data, a Data Spotlight tile on breast cancer awareness with a value, comparison icons, and a map, then partner logos and the footer."
@@ -361,11 +371,11 @@ const renames: RenameRow[] = [
 	<!-- 4 · Usability testing -->
 	<CaseSection
 		eyebrow="04 · Usability testing"
-		title="New users wanted clarity. Returning users wanted familiarity."
+		title="Did it work for both? I tested it against the original."
 	>
 		<p>
-			I tested my first build against the original site. Each person did the same two tasks on
-			both, and I had them think aloud so I could see <strong>why</strong> they clicked where they
+			Each person did the same two tasks on both the original site and my first build, and I had
+			them think aloud so I could see <strong>why</strong> they clicked where they
 			did, not just whether they got there.
 		</p>
 		<p class="facts-label">Study setup</p>
@@ -380,6 +390,7 @@ const renames: RenameRow[] = [
 			}
 		</dl>
 
+		<p class="takeaway">It made data easier to find.</p>
 		<dl class="metrics results">
 			{
 				resultMetrics.map((m) => (
@@ -398,8 +409,8 @@ const renames: RenameRow[] = [
 		</blockquote>
 	</CaseSection>
 
-	<!-- 5 · Key insight -->
-	<CaseSection eyebrow="05 · Key insight">
+	<!-- 5 · What testing changed -->
+	<CaseSection eyebrow="05 · What testing changed">
 		<Fragment slot="title">
 			<s class="title-before">What can I remove?</s>
 			<span class="sr-only">became:</span>
@@ -489,7 +500,7 @@ const renames: RenameRow[] = [
 	</CaseSection>
 
 	<!-- 6 · Final design -->
-	<CaseSection eyebrow="06 · Final design" title="The solution wasn't just simplifying. It was designing for both.">
+	<CaseSection eyebrow="06 · Final design" title="The final design works for new and returning users.">
 		<p>
 			The redesign launched on the live DataShare site. Try it below.
 		</p>
@@ -498,6 +509,20 @@ const renames: RenameRow[] = [
 
 	<!-- 7 · Impact -->
 	<CaseSection eyebrow="07 · Impact" title="Better access to data means better-informed decisions.">
+		<dl class="metrics impact-metrics">
+			{
+				impactMetrics.map((m) => (
+					<div>
+						<dt>{m.value}</dt>
+						<dd>
+							{m.label}
+							{m.link && " "}
+							{m.link && <a href={m.link.href}>{m.link.text}</a>}
+						</dd>
+					</div>
+				))
+			}
+		</dl>
 		<ul class="impact">
 			<li>
 				<strong>Improved findability</strong>
@@ -528,7 +553,7 @@ const renames: RenameRow[] = [
 	<!-- 8 · Reflection -->
 	<CaseSection
 		eyebrow="08 · Reflection"
-		title="Good design isn't about removing more. It's about understanding what matters."
+		title="Good design isn't about removing things. It's about understanding what matters."
 	>
 		<p>
 			This project challenged my initial understanding of simplicity. I assumed that removing
@@ -580,6 +605,13 @@ const renames: RenameRow[] = [
 		--color-accent-ink: #f5f2eb;
 		--color-line: #ddd5c6;
 		--ds-orange: #e0832f;
+		/* Larger labels than the site default (0.8125rem): reviewers found the small gray titles hard to catch on a skim. */
+		--text-label: 0.9375rem;
+	}
+
+	/* Section eyebrows ("04 · Usability testing") a step larger again, so a skim lands on them. */
+	:global(.case-section .section-eyebrow) {
+		font-size: 1rem;
 	}
 
 	/* ---------- Hero ----------
@@ -1049,6 +1081,46 @@ const renames: RenameRow[] = [
 		margin: 0 0 var(--space-1);
 		font-size: var(--text-label);
 		color: var(--color-ink-faint);
+	}
+
+	/* One-line takeaway above a group of visuals, so the point is read before the visual takes over. */
+	.takeaway {
+		margin: var(--space-4) 0 0;
+		padding-left: var(--space-2);
+		border-left: 3px solid var(--ds-orange);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		line-height: 1.35;
+		color: var(--color-ink);
+	}
+
+	/* Impact callouts: dark cards so the section pulls the eye in. */
+	.metrics.impact-metrics div {
+		border-top-color: var(--ds-orange);
+		background: var(--color-ink);
+	}
+
+	.metrics.impact-metrics dt {
+		font-size: var(--text-xl);
+		white-space: nowrap;
+		color: #f2a15c;
+	}
+
+	.metrics.impact-metrics dd {
+		color: #e3e6e8;
+	}
+
+	.metrics.impact-metrics dd a {
+		color: #fff;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.metrics.impact-metrics dd a:focus-visible {
+		outline: 2px solid #f2a15c;
+		outline-offset: 2px;
+		border-radius: 2px;
 	}
 
 	/* Impact: one outcome per row, title over a short paragraph, thin rules between. */

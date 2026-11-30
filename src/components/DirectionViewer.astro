@@ -21,6 +21,8 @@ export type Direction = {
 	tags?: Record<string, string>;
 	/** The direction that was carried forward; its button is orange. */
 	chosen?: boolean;
+	/** One short line under the name on the switcher, e.g. why an option fell short. */
+	note?: string;
 };
 
 interface Props {
@@ -29,6 +31,8 @@ interface Props {
 	initial?: number;
 	hint?: string;
 	label?: string;
+	/** Show the switcher as a story: the earlier options joined by "+", then "→" into the last one. */
+	merge?: boolean;
 }
 
 const {
@@ -36,24 +40,31 @@ const {
 	initial = directions.length - 1,
 	hint = "Hover or tap a trait to see it on the page.",
 	label = "Design directions",
+	merge = false,
 } = Astro.props;
 
 const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%; height: ${r.height}%`;
 ---
 
 <div class="dv bleed" data-dv>
-	<div class="dv-switch" role="group" aria-label={label}>
+	<div class:list={["dv-switch", { "is-merge": merge }]} role="group" aria-label={label}>
 		{
 			directions.map((d, i) => (
-				<button
-					type="button"
-					class:list={["dv-option", { "is-chosen": d.chosen }]}
-					data-dv-option={i}
-					aria-pressed={i === initial ? "true" : "false"}
-				>
-					<span class="dv-option-label">{d.label}</span>
-					<span class="dv-option-name">{d.name}</span>
-				</button>
+				<Fragment>
+					<button
+						type="button"
+						class:list={["dv-option", { "is-chosen": d.chosen }]}
+						data-dv-option={i}
+						aria-pressed={i === initial ? "true" : "false"}
+					>
+						<span class="dv-option-label">{d.label}</span>
+						<span class="dv-option-name">{d.name}</span>
+						{d.note && <span class="dv-option-note">{d.note}</span>}
+					</button>
+					{merge && i < directions.length - 1 && (
+						<span class="dv-join" aria-hidden="true">{i === directions.length - 2 ? "→" : "+"}</span>
+					)}
+				</Fragment>
 			))
 		}
 	</div>
@@ -186,6 +197,37 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: var(--space-1);
+	}
+
+	/* Story layout: Explored + Explored → Built. The built option gets a little more room. */
+	.dv-switch.is-merge {
+		grid-template-columns: 1fr auto 1fr auto 1.15fr;
+		align-items: stretch;
+	}
+
+	.dv-join {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 0.125rem;
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--dv-chosen);
+	}
+
+	.dv-option-note {
+		margin-top: 0.125rem;
+		font-size: var(--text-sm);
+		line-height: 1.35;
+		color: var(--color-ink-faint);
+	}
+
+	.dv-option[aria-pressed="true"] .dv-option-note {
+		color: #c4ccd0;
+	}
+
+	.dv-option.is-chosen[aria-pressed="true"] .dv-option-note {
+		color: #fbe6d8;
 	}
 
 	.dv-option {
@@ -420,6 +462,20 @@ const box = (r: Region) => `top: ${r.top}%; left: ${r.left}%; width: ${r.width}%
 		.dv-option-name {
 			font-size: var(--text-sm);
 			line-height: 1.25;
+		}
+
+		/* Phones: notes would wrap to many lines; the summary beside the wireframe covers them. */
+		.dv-option-note {
+			display: none;
+		}
+
+		.dv-switch.is-merge {
+			gap: 0.25rem;
+		}
+
+		.dv-join {
+			padding: 0;
+			font-size: var(--text-body);
 		}
 
 		/* The wireframe is too small for pills here; the trait text already names the source. */
